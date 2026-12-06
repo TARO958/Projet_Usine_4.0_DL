@@ -47,7 +47,7 @@ def preparer_jeu_yolo():
     config = DOSSIER_YOLO / "config.yaml"
     attendu = {"train": 6 * c.N_TRAIN_MAX_PAR_CLASSE, "val": 6 * c.N_VAL_PAR_CLASSE, "test": 6 * c.N_TEST_PAR_CLASSE}
     if config.exists() and all(len(tp.lister_images(DOSSIER_YOLO, p)) == n for p, n in attendu.items()):
-        return config
+        return tp._ecrire_config_yolo(config, DOSSIER_YOLO, tp.NEU_CLASSES)
     if DOSSIER_YOLO.exists():
         shutil.rmtree(DOSSIER_YOLO)  # le sujet conseille un dossier cible vide, pour ne rien mélanger
     config = tp.voc_vers_yolo(tp.DONNEES / "NEU", DOSSIER_YOLO, tp.NEU_CLASSES, parties=c.decoupage_projet())
