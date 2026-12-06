@@ -105,6 +105,7 @@ Proposition de départ et raisonnement : voir [`HYPOTHESES.md`](HYPOTHESES.md). 
 |---|---|---|
 | 06/12 | Hypothèses de coût de `HYPOTHESES.md` retenues (tôles ≈ 100, pompes ≈ 50 ; mauvais type 50 €) | point de départ commun pour tous les seuils ; sensibilité à vérifier (÷2, ×2) |
 | 06/12 | Fausses alertes comptées par boîte (IoU ≥ 0,3), comme au TD 2 | cohérent avec les TD et mesurable sur NEU (toutes les images ont un défaut) |
+| 06/12 | Coût d'une fausse alerte maintenu à 10 € par boîte | seuil stable (0,03) même si le coût d'un oubli est doublé ; le nombre de boîtes en trop sera discuté comme limite |
 
 ## Questions à discuter
 
