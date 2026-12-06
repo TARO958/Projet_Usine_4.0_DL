@@ -29,13 +29,15 @@ Cochez `[x]` quand une tâche est terminée, mettez votre prénom dans « Qui »
 
 ## 1. Hypothèses de coût (à décider ensemble, avant les seuils)
 
+Proposition de départ et raisonnement : voir [`HYPOTHESES.md`](HYPOTHESES.md). Reporter ici les valeurs retenues.
+
 | Erreur | Coût retenu | Justification |
 |---|---|---|
-| Défaut de tôle non détecté (part chez le client) | ... | ... |
-| Fausse alerte sur une tôle (contrôle manuel inutile) | ... | ... |
-| Panne de pompe non anticipée (arrêt, réparation) | ... | ... |
-| Fausse alerte pompe (intervention inutile) | ... | ... |
-| Alerte pompe trop tardive (délai minimal utile) | ... | ... |
+| Défaut de tôle non détecté (part chez le client) | 1 000 € | réclamation, tôle refusée, retour |
+| Fausse alerte sur une tôle (contrôle manuel inutile) | 10 € | 1 à 2 min d'opérateur ; rapport FN/FP ≈ 100 |
+| Panne de pompe non anticipée (arrêt, réparation) | 5 000 € | arrêt non planifié, réparation en urgence |
+| Fausse alerte pompe (intervention inutile) | 100 € | 1 à 2 h de technicien ; rapport FN/FP ≈ 50 |
+| Alerte pompe trop tardive (délai minimal utile) | comptée comme manquée | délai D à fixer après exploration de SKAB |
 
 ## 2. Partie 1 : inspection des tôles (type + position)
 
@@ -101,7 +103,9 @@ Cochez `[x]` quand une tâche est terminée, mettez votre prénom dans « Qui »
 
 | Date | Décision | Pourquoi |
 |---|---|---|
-| | | |
+| 06/12 | Hypothèses de coût de `HYPOTHESES.md` retenues (tôles ≈ 100, pompes ≈ 50 ; mauvais type 50 €) | point de départ commun pour tous les seuils ; sensibilité à vérifier (÷2, ×2) |
+| 06/12 | Fausses alertes comptées par boîte (IoU ≥ 0,3), comme au TD 2 | cohérent avec les TD et mesurable sur NEU (toutes les images ont un défaut) |
+| 06/12 | Coût d'une fausse alerte maintenu à 10 € par boîte | seuil stable (0,03) même si le coût d'un oubli est doublé ; le nombre de boîtes en trop sera discuté comme limite |
 
 ## Questions à discuter
 

@@ -1,0 +1,154 @@
+{
+  "seuils_val": {
+    "A": 0.03,
+    "B": 0.03
+  },
+  "systeme_retenu": "B",
+  "sensibilite_seuil": {
+    "0.5": 0.075,
+    "1.0": 0.03,
+    "2.0": 0.03
+  },
+  "validation": {
+    "A": {
+      "tp": 258,
+      "fp": 998,
+      "fn": 5,
+      "precision": 0.2054140127388535,
+      "rappel": 0.9809885931558935,
+      "cout_localisation": 14980.0,
+      "mauvais_type": 1,
+      "cout": 15030.0,
+      "cout_par_image": 125.25
+    },
+    "B": {
+      "tp": 258,
+      "fp": 998,
+      "fn": 5,
+      "precision": 0.2054140127388535,
+      "rappel": 0.9809885931558935,
+      "cout_localisation": 14980.0,
+      "mauvais_type": 0,
+      "cout": 14980.0,
+      "cout_par_image": 124.83333333333333
+    },
+    "reference": {
+      "tp": 133,
+      "fp": 343,
+      "fn": 130,
+      "precision": 0.27941176470588236,
+      "rappel": 0.5057034220532319,
+      "cout_localisation": 133430.0,
+      "mauvais_type": 4,
+      "cout": 133630.0,
+      "cout_par_image": 1113.5833333333333
+    }
+  },
+  "test": {
+    "reference": {
+      "tp": 615,
+      "fp": 1818,
+      "fn": 823,
+      "precision": 0.2527743526510481,
+      "rappel": 0.42767732962447846,
+      "cout_localisation": 841180.0,
+      "mauvais_type": 35,
+      "cout": 842930.0,
+      "cout_par_image": 1404.8833333333334
+    },
+    "retenu": {
+      "tp": 1411,
+      "fp": 4815,
+      "fn": 27,
+      "precision": 0.2266302601991648,
+      "rappel": 0.9812239221140473,
+      "cout_localisation": 75150.0,
+      "mauvais_type": 2,
+      "cout": 75250.0,
+      "cout_par_image": 125.41666666666667
+    }
+  },
+  "accuracy_type_test": {
+    "reference_svm": 0.9416666666666667,
+    "deep": 0.9966666666666667,
+    "yolo": 0.985
+  },
+  "par_type_test": {
+    "reference": {
+      "crazing": {
+        "rappel_localisation": 0.3206751054852321,
+        "fausses_alertes_par_image": 4.0,
+        "mauvais_type": 0.0,
+        "cout_par_image": 1650.0
+      },
+      "inclusion": {
+        "rappel_localisation": 0.46153846153846156,
+        "fausses_alertes_par_image": 2.08,
+        "mauvais_type": 0.02,
+        "cout_par_image": 1701.8
+      },
+      "patches": {
+        "rappel_localisation": 0.1505016722408027,
+        "fausses_alertes_par_image": 4.29,
+        "mauvais_type": 0.12,
+        "cout_par_image": 2588.9
+      },
+      "pitted_surface": {
+        "rappel_localisation": 0.6121212121212121,
+        "fausses_alertes_par_image": 2.88,
+        "mauvais_type": 0.12,
+        "cout_par_image": 674.8
+      },
+      "rolled-in_scale": {
+        "rappel_localisation": 0.4834123222748815,
+        "fausses_alertes_par_image": 4.51,
+        "mauvais_type": 0.0,
+        "cout_par_image": 1135.1
+      },
+      "scratches": {
+        "rappel_localisation": 0.6869158878504673,
+        "fausses_alertes_par_image": 0.42,
+        "mauvais_type": 0.09,
+        "cout_par_image": 678.7
+      }
+    },
+    "retenu": {
+      "crazing": {
+        "rappel_localisation": 0.9873417721518988,
+        "fausses_alertes_par_image": 19.38,
+        "mauvais_type": 0.0,
+        "cout_par_image": 223.8
+      },
+      "inclusion": {
+        "rappel_localisation": 0.9807692307692307,
+        "fausses_alertes_par_image": 5.3,
+        "mauvais_type": 0.02,
+        "cout_par_image": 114.0
+      },
+      "patches": {
+        "rappel_localisation": 0.9899665551839465,
+        "fausses_alertes_par_image": 5.35,
+        "mauvais_type": 0.0,
+        "cout_par_image": 83.5
+      },
+      "pitted_surface": {
+        "rappel_localisation": 0.9575757575757575,
+        "fausses_alertes_par_image": 4.04,
+        "mauvais_type": 0.0,
+        "cout_par_image": 110.4
+      },
+      "rolled-in_scale": {
+        "rappel_localisation": 0.976303317535545,
+        "fausses_alertes_par_image": 9.3,
+        "mauvais_type": 0.0,
+        "cout_par_image": 143.0
+      },
+      "scratches": {
+        "rappel_localisation": 0.985981308411215,
+        "fausses_alertes_par_image": 4.78,
+        "mauvais_type": 0.0,
+        "cout_par_image": 77.8
+      }
+    }
+  }
+}
