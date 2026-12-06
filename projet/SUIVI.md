@@ -43,15 +43,15 @@ Proposition de départ et raisonnement : voir [`HYPOTHESES.md`](HYPOTHESES.md). 
 
 | Tâche | Qui | Fait |
 |---|---|---|
-| Choisir le découpage du problème (classifieur + détecteur, détecteur seul, autre) et le justifier | | [ ] |
-| Classification, référence sans DL (descripteurs + SVM / régression logistique), réglée sur la validation | | [ ] |
-| Classification DL (transfer learning : ResNet, EfficientNet, ViT…), réglée sur la validation | | [ ] |
-| Localisation, référence sans DL (seuillage par rapport au fond flouté) | | [ ] |
-| Localisation DL (YOLO fine-tuné, `voc_vers_yolo(..., parties=tp.decoupage_neu())`) | | [ ] |
-| Métriques type par type (rappel, précision, mAP par classe) | | [ ] |
-| Seuils issus des hypothèses de coût | | [ ] |
-| Analyse des cas d'échec (exemples d'images, confusions) | | [ ] |
-| Optionnel : robustesse (flou, éclairage, bruit) | | [ ] |
+| Choisir le découpage du problème (classifieur + détecteur, détecteur seul, autre) et le justifier | Charles| [✅] |
+| Classification, référence sans DL (descripteurs + SVM / régression logistique), réglée sur la validation | Charles| [✅] |
+| Classification DL (transfer learning : ResNet, EfficientNet, ViT…), réglée sur la validation | Charles| [✅ ] |
+| Localisation, référence sans DL (seuillage par rapport au fond flouté) | Charles| [✅ ] |
+| Localisation DL (YOLO fine-tuné, `voc_vers_yolo(..., parties=tp.decoupage_neu())`) | Charles| [✅ ] |
+| Métriques type par type (rappel, précision, mAP par classe) | Charles| [✅ ] |
+| Seuils issus des hypothèses de coût | Charles| [✅ ] |
+| Analyse des cas d'échec (exemples d'images, confusions) | Charles| [X ] |
+| Optionnel : robustesse (flou, éclairage, bruit) | Charles| [X] |
 
 ## 3. Partie 2 : défauts rares
 
