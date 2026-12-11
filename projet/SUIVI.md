@@ -53,16 +53,21 @@ Proposition de départ et raisonnement : voir [`HYPOTHESES.md`](HYPOTHESES.md). 
 | Analyse des cas d'échec (exemples d'images, confusions) | Charles| [X ] |
 | Optionnel : robustesse (flou, éclairage, bruit) | Charles| [X] |
 
+
 ## 3. Partie 2 : défauts rares
 
 | Tâche | Qui | Fait |
 |---|---|---|
-| Choisir la classe rare : ... | | [ ] |
-| La réduire à 15 images dans l'entraînement seulement (val et test inchangés) | | [ ] |
-| Mesurer la perte sur cette classe par rapport à l'entraînement complet | | [ ] |
-| Solution(s) testée(s) : embeddings CLIP / DINOv2 + plus proches voisins, augmentation, diffusion, pondération… | | [ ] |
-| Référence sans DL sur le même protocole | | [ ] |
-| Mesurer ce que chaque solution fait regagner | | [ ] |
+| Choisir la classe rare : `inclusion` | Samuel | [x] |
+| La réduire à 15 images dans l'entraînement seulement | Samuel | [x] |
+| Mesurer la perte avec la baseline SVM | Samuel | [x] |
+| Tester la recherche classique du TD 4 | Samuel | [x] |
+| Tester la recherche CLIP du TD 4 | Samuel | [x] |
+| Mesurer les résultats sur la validation | Samuel | [x] |
+| Mesurer les résultats finaux sur le test | Samuel | [x] |
+| Sauvegarder les résultats dans un fichier JSON | Samuel | [x] |
+| Intégrer les résultats dans le rapport | À faire | [ ] |
+| Intégrer complètement la partie 2 dans le pipeline principal | À faire | [ ] |
 
 ## 4. Partie 3 : maintenance des pompes (SKAB)
 
@@ -123,3 +128,24 @@ Proposition de départ et raisonnement : voir [`HYPOTHESES.md`](HYPOTHESES.md). 
 - Les méthodes comparées le sont sur les mêmes données, avec la même métrique.
 - SKAB : découper dans le temps, jamais au hasard.
 - Pas de chiffre qui ne vienne d'une exécution.
+
+
+## Passation — partie 2
+
+La classe rare choisie est `inclusion`, avec seulement 15 images conservées dans l'entraînement. La validation contient toujours 120 images et le test 600 images.
+
+Résultats finaux sur le test avec la métrique précision@5 :
+
+- Recherche classique, entraînement complet : 46,7 % macro ; 75,0 % sur `inclusion`.
+- Recherche classique, 15 images rares : 42,8 % macro ; 20,4 % sur `inclusion`.
+- CLIP, entraînement complet : 99,2 % macro ; 98,4 % sur `inclusion`.
+- CLIP, 15 images rares : 96,2 % macro ; 79,0 % sur `inclusion`.
+
+La méthode CLIP conserve donc bien mieux ses performances avec peu d'images.
+
+Fichiers concernés :
+
+- `projet/p2_defauts_rares.py`
+- `projet/resultats/p2_recherche_test.json`
+
+Il reste à intégrer les résultats dans `README.md`, le rapport et éventuellement `lancer.py`.

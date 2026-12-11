@@ -1,0 +1,21 @@
+{
+  "classe_rare": "inclusion",
+  "partie": "test",
+  "k": 5,
+  "classique_complet": {
+    "precision@5_macro": 0.46699999999999997,
+    "precision@5_inclusion": 0.75
+  },
+  "classique_15_rares": {
+    "precision@5_macro": 0.428,
+    "precision@5_inclusion": 0.204
+  },
+  "clip_complet": {
+    "precision@5_macro": 0.9920000000000001,
+    "precision@5_inclusion": 0.9840000000000001
+  },
+  "clip_15_rares": {
+    "precision@5_macro": 0.9623333333333333,
+    "precision@5_inclusion": 0.79
+  }
+}
