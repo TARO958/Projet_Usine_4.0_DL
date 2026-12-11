@@ -206,6 +206,20 @@ def comparer_recherche(complet: JeuNEU, rare: JeuNEU, classe_rare: str, test: bo
         json.dumps(resultats, indent=2), encoding="utf-8"
     )
 
+def executer(classe_rare: str = "inclusion", n_images: int = 15) -> None:
+    """Pour appeler dans lancer.py : SVM sur la validation, puis recherche sur la validation et le test."""
+    c.titre(f"Partie 2 — défauts rares ({classe_rare} réduite à {n_images} images d'entraînement)")
+    complet, rare = charger_experiences(classe_rare, n_images)
+    afficher_resume(complet, rare, classe_rare)
+
+    print("\n===== SVM — entraînement complet =====")
+    regler_svm(complet, classe_rare)
+    print("\n===== SVM — classe rare limitée =====")
+    regler_svm(rare, classe_rare)
+
+    comparer_recherche(complet, rare, classe_rare, test=False)  # validation
+    comparer_recherche(complet, rare, classe_rare, test=True)   # test, mesure finale
+
 
 def main() -> None:
     parser = argparse.ArgumentParser()

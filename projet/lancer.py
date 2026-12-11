@@ -8,6 +8,7 @@ Prérequis : NEU-DET dans donnees/NEU/ (voir le README à la racine).
 
 import argparse
 
+import p2_defauts_rares
 import commun as c
 import p1_classification
 import p1_localisation
@@ -26,6 +27,7 @@ def main():
         p1_localisation.main(args.reentrainer)
         p1_systeme.main()
         # Partie 2 (défauts rares) et partie 3 (pompes) : à ajouter ici
+        p2_defauts_rares.executer()
 
     c.titre(f"Terminé en {chrono.secondes / 60:.1f} min. Résultats dans {c.RESULTATS}")
 
