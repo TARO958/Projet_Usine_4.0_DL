@@ -1,18 +1,21 @@
+
 # Suivi du projet Usine 4.0
 
-Fichier de travail du groupe : qui fait quoi, ce qui est fait, ce qu'il reste à décider.
-Cochez `[x]` quand une tâche est terminée, mettez votre prénom dans « Qui », et notez les décisions en bas.
+Fichier de travail du groupe : répartition des tâches, suivi des
+expérimentations, résultats et décisions prises.
 
-**Rendu :** deux semaines après le Jour 6, 23 h 59, dernier commit poussé sur `main`.
-**Date limite exacte :** ... (à compléter)
+**Rendu :** deux semaines après le Jour 6, à 23 h 59.
+Le dernier commit doit être poussé sur `main`.
+
+**Date limite exacte :** à compléter.
 
 ## Groupe
 
 | Membre | Dossier TD | Branche | Partie principale |
 |---|---|---|---|
-| Charles Delpech | `charles_delpech/` | `charles` | ... |
-| ... | ... | ... | ... |
-| ... | ... | ... | ... |
+| Charles Delpech | `charles_delpech/` | `charles` | Partie 1 : inspection des tôles |
+| Samuel Zerrouk | À compléter | À compléter | Partie 2A : recherche de défauts similaires |
+| Wendpegre Kaboré | `wendpegre_kabore/` | `wendpegre` | Partie 2B et partie 3 |
 
 ---
 
@@ -20,132 +23,600 @@ Cochez `[x]` quand une tâche est terminée, mettez votre prénom dans « Qui »
 
 | Tâche | Qui | Fait |
 |---|---|---|
-| Dépôt du groupe créé, relié au cours (`prof`), `uv sync` OK | Charles | [x] |
-| `FranklinB13` ajouté en collaborateur | | [ ] |
-| Composition du groupe + adresse du dépôt envoyées à l'enseignant | | [ ] |
-| Chaque membre : clone, `uv sync`, sa branche | | [ ] |
-| Chaque membre : NEU-DET dans `donnees/NEU/` (Kaggle, images + `.xml`) | | [ ] |
-| Découpage commun vérifié : `tp.decoupage_neu()` → train 1080 / val 120 / test 600 | Charles | [x] |
+| Création du dépôt et liaison avec le dépôt du cours | Charles | [x] |
+| Ajouter `FranklinB13` en collaborateur | Groupe | [ ] |
+| Envoyer la composition du groupe et le lien du dépôt à l'enseignant | Groupe | [ ] |
+| Cloner le dépôt et configurer les environnements | Groupe | [ ] |
+| Télécharger les données NEU-DET | Groupe | [ ] |
+| Télécharger et explorer SKAB | Wendpegre | [x] |
+| Vérifier le découpage commun NEU : 1080/120/600 | Charles | [x] |
+| Vérifier le découpage chronologique SKAB : 21/7/7 expériences | Wendpegre | [x] |
 
-## 1. Hypothèses de coût (à décider ensemble, avant les seuils)
+## 1. Hypothèses économiques
 
-Proposition de départ et raisonnement : voir [`HYPOTHESES.md`](HYPOTHESES.md). Reporter ici les valeurs retenues.
+Les hypothèses détaillées sont disponibles dans
+[`HYPOTHESES.md`](HYPOTHESES.md).
 
 | Erreur | Coût retenu | Justification |
 |---|---|---|
-| Défaut de tôle non détecté (part chez le client) | 1 000 € | réclamation, tôle refusée, retour |
-| Fausse alerte sur une tôle (contrôle manuel inutile) | 10 € | 1 à 2 min d'opérateur ; rapport FN/FP ≈ 100 |
-| Panne de pompe non anticipée (arrêt, réparation) | 5 000 € | arrêt non planifié, réparation en urgence |
-| Fausse alerte pompe (intervention inutile) | 100 € | 1 à 2 h de technicien ; rapport FN/FP ≈ 50 |
-| Alerte pompe trop tardive (délai minimal utile) | comptée comme manquée | délai D à fixer après exploration de SKAB |
+| Défaut de tôle non détecté | 1 000 € | Réclamation, retour, perte de production |
+| Fausse boîte de détection | 10 € | Vérification supplémentaire par un opérateur |
+| Mauvais type de défaut | 50 € | Mauvais diagnostic ou traitement |
+| Anomalie de pompe manquée | 5 000 € | Arrêt non planifié et réparation |
+| Fausse alerte de pompe | 100 € | Intervention inutile |
+| Alerte de pompe trop tardive | Comptée comme manquée | Délai utile D = 30 s pour les expérimentations |
 
-## 2. Partie 1 : inspection des tôles (type + position)
+Le délai de 30 secondes reste une hypothèse opérationnelle
+à confirmer en groupe.
+
+Les coûts sont simulés et ne correspondent pas à des
+données financières mesurées dans une usine.
+
+Les seuils sont déterminés sur la validation, puis
+appliqués au test sans modification.
+
+Une analyse de sensibilité est réalisée en divisant
+et en multipliant par deux le coût des faux négatifs.
+
+---
+
+## 2. Partie 1 : inspection des tôles
+
+Responsable : Charles Delpech.
 
 | Tâche | Qui | Fait |
 |---|---|---|
-| Choisir le découpage du problème (classifieur + détecteur, détecteur seul, autre) et le justifier | Charles| [✅] |
-| Classification, référence sans DL (descripteurs + SVM / régression logistique), réglée sur la validation | Charles| [✅] |
-| Classification DL (transfer learning : ResNet, EfficientNet, ViT…), réglée sur la validation | Charles| [✅ ] |
-| Localisation, référence sans DL (seuillage par rapport au fond flouté) | Charles| [✅ ] |
-| Localisation DL (YOLO fine-tuné, `voc_vers_yolo(..., parties=tp.decoupage_neu())`) | Charles| [✅ ] |
-| Métriques type par type (rappel, précision, mAP par classe) | Charles| [✅ ] |
-| Seuils issus des hypothèses de coût | Charles| [✅ ] |
-| Analyse des cas d'échec (exemples d'images, confusions) | Charles| [X ] |
-| Optionnel : robustesse (flou, éclairage, bruit) | Charles| [X] |
+| Choisir et justifier l'architecture du système | Charles | [x] |
+| Classification classique : descripteurs et SVM | Charles | [x] |
+| Classification DL : EfficientNet | Charles | [x] |
+| Localisation classique par seuillage | Charles | [x] |
+| Localisation DL avec YOLO | Charles | [x] |
+| Réglage des modèles sur la validation | Charles | [x] |
+| Comparaison des métriques par type de défaut | Charles | [x] |
+| Optimisation économique des seuils | Charles | [x] |
+| Analyse des cas d'échec | Charles | [x] |
+| Etude optionnelle de robustesse | Charles | [x] |
 
+### Fichiers principaux
+
+- `p1_classification.py`
+- `p1_localisation.py`
+- `p1_systeme.py`
+
+### Résultats
+
+Les résultats de cette partie sont disponibles dans :
+
+- `resultats/p1_resultats.json`
+- `resultats/p1_resultats.md`
+- `resultats/p1_courbe_nb_images.png`
+- `resultats/p1_pires_erreurs_test.png`
+
+Des différences ont été constatées entre les résultats
+initialement enregistrés et ceux obtenus lors de la
+relance du pipeline complet du 15/12.
+
+Les résultats définitifs de cette partie doivent donc
+être confirmés avec Charles.
+
+---
 
 ## 3. Partie 2 : défauts rares
 
+La classe rare choisie est `inclusion`.
+
+Le nombre d'images nominales de cette classe dans
+l'entraînement passe de 180 à 15.
+
+Les ensembles de validation et de test restent inchangés.
+
+| Ensemble | Nombre d'images |
+|---|---:|
+| Entraînement complet | 1080 |
+| Entraînement réduit | 915 |
+| Validation | 120 |
+| Test | 600 |
+
+### 3.1. Partie 2A : recherche de défauts similaires
+
+Responsable : Samuel Zerrouk.
+
 | Tâche | Qui | Fait |
 |---|---|---|
-| Choisir la classe rare : `inclusion` | Samuel | [x] |
-| La réduire à 15 images dans l'entraînement seulement | Samuel | [x] |
+| Choisir la classe rare inclusion | Samuel | [x] |
+| Réduire la classe rare à 15 images | Samuel | [x] |
 | Mesurer la perte avec la baseline SVM | Samuel | [x] |
 | Tester la recherche classique du TD 4 | Samuel | [x] |
-| Tester la recherche CLIP du TD 4 | Samuel | [x] |
+| Tester la recherche avec CLIP | Samuel | [x] |
 | Mesurer les résultats sur la validation | Samuel | [x] |
-| Mesurer les résultats finaux sur le test | Samuel | [x] |
-| Sauvegarder les résultats dans un fichier JSON | Samuel | [x] |
-| Intégrer les résultats dans le rapport | À faire | [ ] |
-| Intégrer complètement la partie 2 dans le pipeline principal | À faire | [ ] |
+| Evaluer les méthodes sur le test | Samuel | [x] |
+| Sauvegarder les résultats JSON | Samuel | [x] |
+| Intégrer la partie dans le pipeline | Groupe | [x] |
+| Intégrer les résultats dans le rapport | Samuel | [ ] |
+
+#### Résultats de la passation initiale
+
+| Méthode | Précision@5 macro | Précision@5 inclusion |
+|---|---:|---:|
+| Classique, jeu complet | 46,7 % | 75,0 % |
+| Classique, jeu réduit | 42,8 % | 20,4 % |
+| CLIP, jeu complet | 99,2 % | 98,4 % |
+| CLIP, jeu réduit | 96,2 % | 79,0 % |
+
+CLIP conserve de meilleures performances lorsque
+le nombre d'images de la classe rare diminue.
+
+Une légère différence a été observée lors de la relance
+du pipeline complet. Les valeurs définitives doivent
+être confirmées avec Samuel.
+
+#### Fichiers
+
+- `p2_defauts_rares.py`
+- `resultats/p2_recherche_val.json`
+- `resultats/p2_recherche_test.json`
+
+### 3.2. Partie 2B : inspection des défauts rares
+
+Responsable : Wendpegre Kaboré.
+
+| Tâche | Qui | Fait |
+|---|---|---|
+| Construire le jeu d'entraînement réduit | Wendpegre | [x] |
+| Comparer SVM, EfficientNet et CLIP | Wendpegre | [x] |
+| Evaluer la classification avec peu d'images | Wendpegre | [x] |
+| Tester la pondération des classes | Wendpegre | [x] |
+| Entraîner YOLO sur le jeu réduit | Wendpegre | [x] |
+| Construire le système YOLO + CLIP | Wendpegre | [x] |
+| Comparer avec le système classique | Wendpegre | [x] |
+| Optimiser le seuil de confiance | Wendpegre | [x] |
+| Réaliser une analyse de sensibilité | Wendpegre | [x] |
+| Evaluer les systèmes sur le test | Wendpegre | [x] |
+| Sauvegarder les modèles | Wendpegre | [x] |
+| Vérifier la reproductibilité | Wendpegre | [x] |
+| Isoler la configuration de localisation | Wendpegre | [x] |
+| Générer les graphiques | Wendpegre | [x] |
+| Intégrer la partie dans lancer.py | Wendpegre | [x] |
+| Finaliser la rédaction du rapport | Wendpegre | [ ] |
+
+#### Méthodes utilisées
+
+Classification classique :
+
+- Descripteurs de texture.
+- StandardScaler.
+- SVM.
+
+Classification Deep Learning :
+
+- Extraction de caractéristiques EfficientNet.
+- Extraction d'embeddings CLIP.
+- Régression logistique.
+- Pondération des classes.
+
+Localisation :
+
+- Méthode classique par seuillage.
+- YOLOv8n entraîné sur le jeu réduit.
+
+Le système final retenu associe YOLO et le
+classifieur CLIP.
+
+#### Résultats de validation
+
+| Indicateur | Classique | Deep Learning |
+|---|---:|---:|
+| Défauts détectés | 130 | 262 |
+| Défauts manqués | 144 | 12 |
+| Fausses boîtes | 355 | 731 |
+| Rappel localisation | 47,45 % | 95,62 % |
+| Coût total | 148 500 € | 19 360 € |
+
+Le seuil YOLO retenu sur la validation est de 0,05.
+
+La réduction du coût simulé est de 86,96 %.
+
+#### Résultats finaux sur le test
+
+| Indicateur | Classique | Deep Learning |
+|---|---:|---:|
+| Accuracy | 84,83 % | 99,33 % |
+| F1 macro | 82,96 % | 99,33 % |
+| Rappel inclusion | 32 % | 98 % |
+| Rappel localisation | 43,17 % | 95,73 % |
+| Précision localisation | 25,65 % | 27,22 % |
+| Défauts détectés | 616 | 1366 |
+| Défauts manqués | 811 | 61 |
+| Fausses boîtes | 1786 | 3653 |
+| Mauvais types | 91 | 4 |
+| Coût total | 833 410 € | 97 730 € |
+| Coût par image | 1 389,02 € | 162,88 € |
+
+Le système Deep Learning permet :
+
+- Une réduction de 88,27 % du coût simulé.
+- Une réduction de 92,48 % des défauts manqués.
+- Une amélioration du rappel de la classe rare
+  de 32 % à 98 %.
+
+#### Analyse de sensibilité
+
+| Facteur du coût FN | Seuil optimal | Coût validation |
+|---|---:|---:|
+| 0,5 | 0,05 | 13 360 € |
+| 1 | 0,05 | 19 360 € |
+| 2 | 0,02 | 25 960 € |
+
+#### Limites
+
+Le système Deep Learning génère davantage de fausses
+boîtes que la référence classique.
+
+Toutes les images NEU-DET comportent des défauts.
+Il n'est donc pas possible d'évaluer directement les
+fausses alertes sur des tôles entièrement saines.
+
+Certaines images contiennent plusieurs types de défauts
+dans leurs annotations XML. La réduction à 15 images
+nominales de la classe inclusion ne signifie donc pas
+que YOLO ne voit que 15 images contenant une annotation
+de ce type.
+
+Cette distinction doit être prise en compte dans
+l'interprétation de la rareté des défauts.
+
+#### Fichiers principaux
+
+- `p2b_classification.py`
+- `p2b_localisation.py`
+- `p2b_systeme.py`
+- `p2b_test.py`
+
+#### Modèles et configuration
+
+- `poids/p2b_classifieur_clip.joblib`
+- `poids/p2b_svm.joblib`
+- `poids/p2b_yolo_rare.pt`
+- `poids/p2b_localisation_reference.json`
+
+La configuration classique de la partie 2B est figée
+indépendamment de la partie 1 afin d'assurer la
+reproductibilité des résultats.
+
+#### Résultats et figures
+
+- `resultats/p2b_systeme_validation.json`
+- `resultats/p2b_resultats_test.json`
+- `resultats/p2b_classification_test.png`
+- `resultats/p2b_optimisation_seuil.png`
+- `resultats/p2b_comparaison_couts.png`
+
+---
 
 ## 4. Partie 3 : maintenance des pompes (SKAB)
 
+Responsable : Wendpegre Kaboré.
+
 | Tâche | Qui | Fait |
 |---|---|---|
-| Charger SKAB (`tp.charger_skab()`) et explorer les expériences | | [ ] |
-| Découpage dans le temps, justifié (ce qui sert de « normal », sur quoi on teste) | | [ ] |
-| Normalisation et statistiques calculées sur l'entraînement seul | | [ ] |
-| Référence sans DL (z-score, résidu d'ACP, Isolation Forest…), réglée | | [ ] |
-| Modèle DL (autoencodeur, LSTM, TCN…) | | [ ] |
-| Seuil issu des hypothèses de coût | | [ ] |
-| Analyse expérience par expérience : anomalies manquées, fausses alertes, délai avant la 1re alerte | | [ ] |
+| Charger et explorer les données SKAB | Wendpegre | [x] |
+| Réaliser un découpage chronologique | Wendpegre | [x] |
+| Normaliser sur l'entraînement seul | Wendpegre | [x] |
+| Construire les fenêtres temporelles | Wendpegre | [x] |
+| Réutiliser les méthodes du TD 3 | Wendpegre | [x] |
+| Tester PCA et Isolation Forest | Wendpegre | [x] |
+| Entraîner un autoencodeur convolutif | Wendpegre | [x] |
+| Comparer trois protocoles d'entraînement | Wendpegre | [x] |
+| Optimiser les seuils et règles d'alerte | Wendpegre | [x] |
+| Calculer les anomalies manquées et délais | Wendpegre | [x] |
+| Analyser la sensibilité économique | Wendpegre | [x] |
+| Réaliser le diagnostic des capteurs | Wendpegre | [x] |
+| Evaluer les systèmes sur le test | Wendpegre | [x] |
+| Sauvegarder les modèles et scalers | Wendpegre | [x] |
+| Vérifier la reproductibilité | Wendpegre | [x] |
+| Générer les graphiques | Wendpegre | [x] |
+| Intégrer la partie dans lancer.py | Wendpegre | [x] |
+| Approfondir l'analyse des échecs par expérience | Wendpegre | [ ] |
+| Finaliser le rapport | Wendpegre | [ ] |
+
+### 4.1. Prétraitement des données
+
+Le jeu SKAB contient 35 fichiers d'expériences,
+pour un total de 46 806 observations brutes.
+
+Le découpage est réalisé chronologiquement.
+
+| Ensemble | Fichiers | Observations brutes |
+|---|---:|---:|
+| Entraînement | 21 | 31 098 |
+| Validation | 7 | 7 967 |
+| Test | 7 | 7 741 |
+
+Le prétraitement comprend :
+
+- Tri chronologique.
+- Contrôle des valeurs non finies.
+- Gestion des observations normales dupliquées
+  dans les données d'entraînement.
+- Normalisation StandardScaler sur les données
+  normales d'entraînement uniquement.
+- Fenêtres de 32 observations.
+- Pas de déplacement de 4 observations.
+- Rejet des fenêtres présentant une rupture
+  temporelle supérieure à 2 secondes.
+- Utilisation de 8 capteurs.
+
+Aucune normalisation n'est ajustée sur le test.
+
+### 4.2. Protocoles d'entraînement
+
+| Protocole | Description |
+|---|---|
+| A | Utilisation du fichier anomaly-free |
+| B | Utilisation des 400 premières observations des expériences d'entraînement, avec filtrage des anomalies |
+| C | Utilisation de toutes les observations normales de l'entraînement |
+
+### 4.3. Modèles étudiés
+
+Méthodes classiques :
+
+- Analyse en composantes principales (PCA).
+- Isolation Forest.
+- Comparaison de différentes valeurs de max_samples.
+
+Deep Learning :
+
+- Autoencodeur convolutif 1D.
+- Réutilisation de l'architecture du TD 3.
+- Entraînement sur les fenêtres normales.
+- Optimiseur Adam.
+- 30 époques.
+- Erreur de reconstruction comme score d'anomalie.
+
+### 4.4. Performances statistiques sur la validation
+
+Average Precision :
+
+| Protocole | PCA | Isolation Forest standard | Autoencodeur |
+|---|---:|---:|---:|
+| A | 46,34 % | 36,11 % | 93,22 % |
+| B | 33,08 % | 75,84 % | 35,00 % |
+| C | 35,88 % | 80,82 % | 33,76 % |
+
+Les performances statistiques ne suffisent pas
+à sélectionner le meilleur système industriel.
+
+Le choix final tient compte du coût des anomalies
+manquées, des fausses alertes et du délai de détection.
+
+### 4.5. Evaluation économique
+
+Le coût total est calculé par :
+
+    Coût = 5000 × FN + 100 × FP
+
+Une anomalie détectée après 30 secondes est
+comptabilisée comme manquée.
+
+Les règles de confirmation et de réarmement évitent
+de compter chaque fenêtre anormale comme une
+nouvelle alerte.
+
+Les configurations retenues sur la validation sont :
+
+| Paramètre | Isolation Forest | Autoencodeur |
+|---|---|---|
+| Protocole | A | C |
+| Seuil | 0,683803 | 0,061679 |
+| Confirmation | 2 | 1 |
+| Réarmement | 3 | 1 |
+
+### 4.6. Résultats de validation
+
+| Indicateur | Isolation Forest | Autoencodeur |
+|---|---:|---:|
+| Anomalies détectées à temps | 7 | 6 |
+| Anomalies manquées ou tardives | 0 | 1 |
+| Fausses alertes | 59 | 142 |
+| Coût total | 5 900 € | 19 200 € |
+
+### 4.7. Résultats finaux sur le test
+
+| Indicateur | Isolation Forest | Autoencodeur |
+|---|---:|---:|
+| Anomalies détectées à temps | 3 | 3 |
+| Anomalies manquées ou tardives | 4 | 4 |
+| Fausses alertes | 57 | 117 |
+| Détections tardives | 4 | 2 |
+| Average Precision | 36,85 % | 38,95 % |
+| Coût total | 25 700 € | 31 700 € |
+
+Isolation Forest présente un coût inférieur de 18,93 %
+à celui de l'autoencodeur.
+
+En l'absence de toute détection, les sept anomalies
+du test représenteraient un coût simulé de 35 000 €.
+
+### 4.8. Analyse de sensibilité
+
+Les configurations sélectionnées sont étudiées avec :
+
+- Un coût FN divisé par deux.
+- Le coût FN de référence.
+- Un coût FN multiplié par deux.
+- Un délai maximal de 15 secondes.
+- Un délai maximal de 30 secondes.
+- Un délai maximal de 60 secondes.
+
+Les résultats sont disponibles dans :
+
+- `resultats/p3_sensibilite.json`
+
+### 4.9. Diagnostic des capteurs
+
+Le diagnostic repose sur le rapport entre les erreurs
+moyennes de reconstruction des fenêtres anormales
+et normales sur la validation.
+
+| Capteur | Ratio |
+|---|---:|
+| Accelerometer2RMS | 1,3126 |
+| Accelerometer1RMS | 1,2371 |
+| Current | 1,0128 |
+| Voltage | 0,9988 |
+| Thermocouple | 0,9531 |
+| Temperature | 0,9105 |
+| Pressure | 0,8958 |
+| Volume Flow RateRMS | 0,5796 |
+
+Les deux accéléromètres présentent les ratios les
+plus élevés.
+
+Ce résultat indique une différence de reconstruction,
+mais ne permet pas d'établir la cause physique
+des anomalies.
+
+### 4.10. Recommandation et limites
+
+Isolation Forest est préférable parmi les configurations
+retenues au regard des hypothèses économiques.
+
+Cependant, les deux systèmes ne détectent à temps
+que trois anomalies sur sept sur le test.
+
+Un déploiement autonome n'est donc pas recommandé
+en l'état.
+
+Une expérimentation industrielle avec supervision humaine,
+davantage de données représentatives et une analyse
+des anomalies manquées reste nécessaire.
+
+### 4.11. Fichiers principaux
+
+- `p3_donnees.py`
+- `p3_pretraitement.py`
+- `p3_autoencodeur.py`
+- `p3_evaluation.py`
+- `p3_test.py`
+
+### 4.12. Modèles sauvegardés
+
+- `poids/p3_autoencodeur.pt`
+- `poids/p3_autoencodeur_A.pt`
+- `poids/p3_autoencodeur_B.pt`
+- `poids/p3_isolation_forest.joblib`
+- `poids/p3_scaler_A.joblib`
+- `poids/p3_scaler_C.joblib`
+
+### 4.13. Résultats et figures
+
+- `resultats/p3_validation.json`
+- `resultats/p3_test.json`
+- `resultats/p3_sensibilite.json`
+- `resultats/p3_diagnostic.json`
+- `resultats/p3_comparaison_couts.png`
+- `resultats/p3_comparaison_alertes.png`
+- `resultats/p3_diagnostic_capteurs.png`
+
+---
 
 ## 5. Pipeline et reproductibilité
 
 | Tâche | Qui | Fait |
 |---|---|---|
-| Organisation du code dans `projet/` (scripts Python, pas de notebook) | | [ ] |
-| Une commande qui relance tout, des données aux résultats sur le test | | [ ] |
-| Sauvegardes (poids, calculs longs) dans `projet/` : relance en moins de 15 min | | [ ] |
-| Code commenté | | [ ] |
-| Mesure finale sur le test, une seule fois, à la fin | | [ ] |
+| Organisation du code en scripts Python | Groupe | [x] |
+| Réutilisation des fonctions des TD | Groupe | [x] |
+| Intégration des trois parties dans lancer.py | Groupe | [x] |
+| Sauvegarde des modèles des parties 2B et 3 | Wendpegre | [x] |
+| Reproduction des résultats de la partie 2B | Wendpegre | [x] |
+| Reproduction des résultats de la partie 3 | Wendpegre | [x] |
+| Configuration indépendante de la partie 2B | Wendpegre | [x] |
+| Génération automatique des six figures | Wendpegre | [x] |
+| Première exécution complète en moins de 15 min | Wendpegre | [x] |
+| Vérification du pipeline après les dernières corrections | Groupe | [ ] |
+| Vérification du mode réentraînement | Groupe | [ ] |
+| Vérification depuis un nouveau clone | Groupe | [ ] |
 
-## 6. Rendu
+### Temps d'exécution mesurés
 
-| Tâche | Qui | Fait |
-|---|---|---|
-| `README.md` du groupe : membres, installation, commande, durée mesurée, résultats, usage de l'IA | | [ ] |
-| `projet/rapport.pdf` (10 pages max, pour la direction, recommandation pour chaque besoin) | | [ ] |
-| Dernière ligne du rapport sur l'usage des outils d'IA | | [ ] |
-| TD de chaque membre dans `prenom_nom/` avec leurs `.html` (ouverts et vérifiés) | | [ ] |
-| Toutes les branches fusionnées dans `main` | | [ ] |
-| Test final : clone dans un dossier vide + relance en suivant le README | | [ ] |
+Les mesures ont été réalisées sur un ordinateur
+HP ENVY x360 équipé d'un Intel Core i7-1250U,
+sous Ubuntu, sans GPU CUDA.
+
+| Traitement | Temps |
+|---|---:|
+| Evaluation finale de la partie 2B | 51,44 s |
+| Evaluation finale de la partie 3 | 2,19 s |
+| Première exécution du pipeline complet | 5 min 56 s |
+| Temps maximal demandé | 15 min |
+
+La première exécution complète précède l'isolation
+de la configuration de la partie 2B et l'intégration
+des graphiques.
+
+Une dernière exécution globale reste nécessaire.
 
 ---
 
-## Décisions prises
+## 6. Rendu final
 
-| Date | Décision | Pourquoi |
+| Tâche | Qui | Fait |
 |---|---|---|
-| 06/12 | Hypothèses de coût de `HYPOTHESES.md` retenues (tôles ≈ 100, pompes ≈ 50 ; mauvais type 50 €) | point de départ commun pour tous les seuils ; sensibilité à vérifier (÷2, ×2) |
-| 06/12 | Fausses alertes comptées par boîte (IoU ≥ 0,3), comme au TD 2 | cohérent avec les TD et mesurable sur NEU (toutes les images ont un défaut) |
-| 06/12 | Coût d'une fausse alerte maintenu à 10 € par boîte | seuil stable (0,03) même si le coût d'un oubli est doublé ; le nombre de boîtes en trop sera discuté comme limite |
+| Compléter le README du projet | Groupe | [ ] |
+| Compléter les hypothèses économiques | Groupe | [ ] |
+| Finaliser le rapport de 10 pages maximum | Groupe | [ ] |
+| Présenter une recommandation pour chaque besoin | Groupe | [ ] |
+| Documenter les limites des méthodes | Groupe | [ ] |
+| Déclarer l'utilisation des outils d'IA | Groupe | [ ] |
+| Vérifier les TD et exports HTML | Groupe | [ ] |
+| Pousser les contributions individuelles | Groupe | [ ] |
+| Fusionner les branches dans main | Groupe | [ ] |
+| Vérifier la reproductibilité depuis un clone propre | Groupe | [ ] |
+| Vérifier le dernier commit sur main | Groupe | [ ] |
 
-## Questions à discuter
+---
 
-- Qui prend quelle partie ?
-- Découpage du problème d'inspection : classifieur + détecteur, ou détecteur seul ?
-- Quelle classe rare ?
-- Quelles valeurs pour les hypothèses de coût ?
-- Comment on s'organise pour fusionner dans `main` (Pull Requests, fréquence) ?
+## 7. Décisions prises
 
-## Règles à ne pas oublier
+| Date | Décision | Justification |
+|---|---|---|
+| 06/12 | Hypothèses économiques communes | Comparer les modèles selon leur coût |
+| 06/12 | IoU minimale de 0,3 | Convention commune avec le TD 2 |
+| 06/12 | Coût de 10 € par fausse boîte | Privilégier la détection des défauts |
+| 15/12 | CLIP pour la classification rare | Performances sur la validation |
+| 15/12 | YOLO + CLIP pour la partie 2B | Coût minimal parmi les systèmes étudiés |
+| 15/12 | Configuration classique indépendante pour la partie 2B | Reproductibilité |
+| 15/12 | Découpage chronologique SKAB | Eviter les fuites temporelles |
+| 15/12 | Délai expérimental D = 30 s | Hypothèse à confirmer en groupe |
+| 15/12 | Isolation Forest retenu pour les pompes | Coût inférieur sur la validation |
+| 15/12 | Sauvegarde des modèles et scalers | Réduire le temps d'exécution |
+| 15/12 | Génération automatique des graphiques | Reproductibilité des figures |
 
-- Tous les réglages se font sur la **validation** ; le **test** ne sert qu'une fois, à la fin.
-- Un seul découpage NEU pour tout le projet : `tp.decoupage_neu()` (ne pas réutiliser le jeu YOLO du TD 2).
-- Une image ne doit jamais être dans l'entraînement d'un modèle et dans le test d'un autre du même système.
-- Les méthodes comparées le sont sur les mêmes données, avec la même métrique.
-- SKAB : découper dans le temps, jamais au hasard.
-- Pas de chiffre qui ne vienne d'une exécution.
+---
 
+## 8. Questions restantes
 
-## Passation — partie 2
+- Confirmer les résultats définitifs des parties 1 et 2A.
+- Confirmer le délai utile de 30 secondes pour les pompes.
+- Déterminer la capacité acceptable de traitement des alertes.
+- Finaliser les recommandations industrielles.
+- Confirmer la date limite exacte du rendu.
+- Vérifier les informations de tous les membres.
+- Organiser la fusion des branches.
+- Tester le dépôt final sur un nouveau clone.
 
-La classe rare choisie est `inclusion`, avec seulement 15 images conservées dans l'entraînement. La validation contient toujours 120 images et le test 600 images.
+---
 
-Résultats finaux sur le test avec la métrique précision@5 :
+## 9. Règles à respecter
 
-- Recherche classique, entraînement complet : 46,7 % macro ; 75,0 % sur `inclusion`.
-- Recherche classique, 15 images rares : 42,8 % macro ; 20,4 % sur `inclusion`.
-- CLIP, entraînement complet : 99,2 % macro ; 98,4 % sur `inclusion`.
-- CLIP, 15 images rares : 96,2 % macro ; 79,0 % sur `inclusion`.
-
-La méthode CLIP conserve donc bien mieux ses performances avec peu d'images.
-
-Fichiers concernés :
-
-- `projet/p2_defauts_rares.py`
-- `projet/resultats/p2_recherche_test.json`
-
-Il reste à intégrer les résultats dans `README.md`, le rapport et éventuellement `lancer.py`.
+- Utiliser les mêmes données pour comparer les méthodes.
+- Respecter le découpage commun de NEU-DET.
+- Effectuer les choix de modèles et de seuils sur la validation.
+- Ne pas ajuster les paramètres à partir des résultats du test.
+- Respecter le découpage chronologique pour SKAB.
+- Ajuster la normalisation sur l'entraînement uniquement.
+- Conserver les résultats réellement obtenus.
+- Distinguer les hypothèses économiques des données réelles.
+- Documenter les limites et les erreurs des systèmes.
+- Ne pas modifier le travail d'un autre membre sans concertation.
+- Respecter les consignes relatives à l'utilisation de l'IA.

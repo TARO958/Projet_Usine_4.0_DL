@@ -2,7 +2,7 @@
 
 import numpy as np
 import joblib
-
+import argparse
 from sklearn.metrics import accuracy_score, f1_score, recall_score
 
 from p2b_systeme import (
@@ -21,30 +21,60 @@ from p2b_systeme import (
 )
 
 
-def main():
+def main(reentrainer=False):
 
     _, rare = charger_experiences("inclusion", 15)
 
-    # Classification Deep Learning
-    classifieur, pred_clip = classifier_clip(
-        rare, rare.images_test
-    )
+    # Chemins des classifieurs sauvegardés
+    chemin_clip = c.POIDS / "p2b_classifieur_clip.joblib"
+    chemin_svm = c.POIDS / "p2b_svm.joblib"
 
-    # Classification classique
-    svm = make_pipeline(
-        StandardScaler(),
-        SVC(C=10)
-    )
+    if reentrainer:
 
-    svm.fit(
-        descripteurs(rare.images_train),
-        rare.y_train
-    )
+        print("Entrainement du classifieur CLIP...")
 
+        classifieur, pred_clip = classifier_clip(
+            rare, rare.images_test
+        )
+
+        print("Entrainement du SVM...")
+
+        svm = make_pipeline(
+            StandardScaler(),
+            SVC(C=10)
+        )
+
+        svm.fit(
+            descripteurs(rare.images_train),
+            rare.y_train
+        )
+
+    else:
+
+        # Charger les classifieurs déjà entraînés
+        print("Chargement des classifieurs sauvegardes...")
+
+        classifieur = joblib.load(chemin_clip)
+        svm = joblib.load(chemin_svm)
+
+        # Extraire uniquement les embeddings des images de test
+        modele, pretraitement, _ = tp.charger_clip()
+
+        embeddings_test = tp.encoder_images(
+            modele,
+            pretraitement,
+            rare.images_test
+        )
+
+        # Prédiction sans réentraînement
+        pred_clip = classifieur.predict(embeddings_test)
+
+    # Prédiction avec la méthode classique
     pred_svm = svm.predict(
         descripteurs(rare.images_test)
     )
 
+    
     # Aligner les images et les annotations
     chemins = tp.lister_images(
         DOSSIER_YOLO_RARE, "test"
@@ -83,7 +113,7 @@ def main():
 
     # Evaluation du système classique
     choix = c.lire_json(
-        loc.FICHIER_CHOIX
+        c.POIDS / "p2b_localisation_reference.json"
     )["reference"]
 
     boites_ref = c.baseline_localisation(
@@ -157,17 +187,27 @@ def main():
         c.RESULTATS / "p2b_resultats_test.json"
     )
 
-    # Sauvegarder les classifieurs
-    joblib.dump(
-        classifieur,
-        c.POIDS / "p2b_classifieur_clip.joblib"
-    )
+        # Sauvegarder uniquement après un réentraînement
+    if reentrainer:
 
-    joblib.dump(
-        svm,
-        c.POIDS / "p2b_svm.joblib"
-    )
+        joblib.dump(classifieur, chemin_clip)
+        joblib.dump(svm, chemin_svm)
+
+        print("Classifieurs sauvegardes.")
 
 
 if __name__ == "__main__":
-    main()
+
+    parser = argparse.ArgumentParser(
+        description="Evaluation des defauts rares"
+    )
+
+    parser.add_argument(
+        "--reentrainer",
+        action="store_true",
+        help="Reentrainer les classifieurs"
+    )
+
+    args = parser.parse_args()
+
+    main(args.reentrainer)

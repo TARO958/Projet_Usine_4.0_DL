@@ -182,7 +182,7 @@ def main():
     )[ordre]
 
     # Localisation classique réglée sur la validation
-    choix_ref = c.lire_json(loc.FICHIER_CHOIX)["reference"]
+    choix_ref = c.lire_json(c.POIDS / "p2b_localisation_reference.json")["reference"]
 
     boites_ref = c.baseline_localisation(
         chemins,

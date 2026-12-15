@@ -1,0 +1,50 @@
+[
+    {
+        "capteur": "Accelerometer2RMS",
+        "erreur_normale": 0.01114974357187748,
+        "erreur_anormale": 0.014635497704148293,
+        "ratio": 1.3126308917999268
+    },
+    {
+        "capteur": "Accelerometer1RMS",
+        "erreur_normale": 0.00751485675573349,
+        "erreur_anormale": 0.009296503849327564,
+        "ratio": 1.2370833158493042
+    },
+    {
+        "capteur": "Current",
+        "erreur_normale": 0.12127960473299026,
+        "erreur_anormale": 0.1228286623954773,
+        "ratio": 1.012772560119629
+    },
+    {
+        "capteur": "Voltage",
+        "erreur_normale": 0.09754467010498047,
+        "erreur_anormale": 0.09742750227451324,
+        "ratio": 0.9987988471984863
+    },
+    {
+        "capteur": "Thermocouple",
+        "erreur_normale": 0.06936661154031754,
+        "erreur_anormale": 0.06611476838588715,
+        "ratio": 0.9531208872795105
+    },
+    {
+        "capteur": "Temperature",
+        "erreur_normale": 0.02029390074312687,
+        "erreur_anormale": 0.01847759820520878,
+        "ratio": 0.9105000495910645
+    },
+    {
+        "capteur": "Pressure",
+        "erreur_normale": 0.08805567026138306,
+        "erreur_anormale": 0.0788806900382042,
+        "ratio": 0.895804762840271
+    },
+    {
+        "capteur": "Volume Flow RateRMS",
+        "erreur_normale": 0.012930480763316154,
+        "erreur_anormale": 0.007494133897125721,
+        "ratio": 0.5795711874961853
+    }
+]

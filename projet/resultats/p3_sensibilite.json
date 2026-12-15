@@ -1,0 +1,442 @@
+[
+    {
+        "modele": "Isolation Forest (classique)",
+        "protocole": "A",
+        "resultats": [
+            {
+                "scenario": "Reference",
+                "delai_max": 30,
+                "facteur_fn": 1,
+                "configuration_fixe": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 59,
+                    "retards": 0,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        20.0,
+                        1.0,
+                        6.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 5900,
+                    "seuil": 0.6838025759260433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                },
+                "configuration_optimisee": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 59,
+                    "retards": 0,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        20.0,
+                        1.0,
+                        6.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 5900,
+                    "seuil": 0.6838025759260433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                }
+            },
+            {
+                "scenario": "Cout FN divise par 2",
+                "delai_max": 30,
+                "facteur_fn": 0.5,
+                "configuration_fixe": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 59,
+                    "retards": 0,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        20.0,
+                        1.0,
+                        6.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 5900.0,
+                    "seuil": 0.6838025759260433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                },
+                "configuration_optimisee": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 59,
+                    "retards": 0,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        20.0,
+                        1.0,
+                        6.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 5900.0,
+                    "seuil": 0.6838025759260433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                }
+            },
+            {
+                "scenario": "Cout FN multiplie par 2",
+                "delai_max": 30,
+                "facteur_fn": 2,
+                "configuration_fixe": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 59,
+                    "retards": 0,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        20.0,
+                        1.0,
+                        6.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 5900,
+                    "seuil": 0.6838025759260433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                },
+                "configuration_optimisee": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 59,
+                    "retards": 0,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        20.0,
+                        1.0,
+                        6.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 5900,
+                    "seuil": 0.6838025759260433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                }
+            },
+            {
+                "scenario": "Delai de 15 secondes",
+                "delai_max": 15,
+                "facteur_fn": 1,
+                "configuration_fixe": {
+                    "tp": 3,
+                    "fn": 4,
+                    "fp": 59,
+                    "retards": 4,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        20.0,
+                        1.0,
+                        6.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 25900,
+                    "seuil": 0.6838025759260433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                },
+                "configuration_optimisee": {
+                    "tp": 3,
+                    "fn": 4,
+                    "fp": 58,
+                    "retards": 4,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        16.0,
+                        1.0,
+                        6.0,
+                        54.0,
+                        22.0
+                    ],
+                    "cout": 25800,
+                    "seuil": 0.6821252753591925,
+                    "confirmation": 2,
+                    "rearmement": 3
+                }
+            },
+            {
+                "scenario": "Delai de 60 secondes",
+                "delai_max": 60,
+                "facteur_fn": 1,
+                "configuration_fixe": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 59,
+                    "retards": 0,
+                    "delais": [
+                        7.0,
+                        18.0,
+                        20.0,
+                        1.0,
+                        6.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 5900,
+                    "seuil": 0.6838025759260433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                },
+                "configuration_optimisee": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 57,
+                    "retards": 0,
+                    "delais": [
+                        16.0,
+                        18.0,
+                        24.0,
+                        1.0,
+                        35.0,
+                        16.0,
+                        22.0
+                    ],
+                    "cout": 5700,
+                    "seuil": 0.6855443648325106,
+                    "confirmation": 2,
+                    "rearmement": 3
+                }
+            }
+        ]
+    },
+    {
+        "modele": "Autoencodeur",
+        "protocole": "C",
+        "resultats": [
+            {
+                "scenario": "Reference",
+                "delai_max": 30,
+                "facteur_fn": 1,
+                "configuration_fixe": {
+                    "tp": 6,
+                    "fn": 1,
+                    "fp": 142,
+                    "retards": 1,
+                    "delais": [
+                        90.0,
+                        10.0,
+                        3.0,
+                        10.0,
+                        23.0,
+                        16.0,
+                        1.0
+                    ],
+                    "cout": 19200,
+                    "seuil": 0.06167900666594505,
+                    "confirmation": 1,
+                    "rearmement": 1
+                },
+                "configuration_optimisee": {
+                    "tp": 6,
+                    "fn": 1,
+                    "fp": 142,
+                    "retards": 1,
+                    "delais": [
+                        90.0,
+                        10.0,
+                        3.0,
+                        10.0,
+                        23.0,
+                        16.0,
+                        1.0
+                    ],
+                    "cout": 19200,
+                    "seuil": 0.06167900666594505,
+                    "confirmation": 1,
+                    "rearmement": 1
+                }
+            },
+            {
+                "scenario": "Cout FN divise par 2",
+                "delai_max": 30,
+                "facteur_fn": 0.5,
+                "configuration_fixe": {
+                    "tp": 6,
+                    "fn": 1,
+                    "fp": 142,
+                    "retards": 1,
+                    "delais": [
+                        90.0,
+                        10.0,
+                        3.0,
+                        10.0,
+                        23.0,
+                        16.0,
+                        1.0
+                    ],
+                    "cout": 16700.0,
+                    "seuil": 0.06167900666594505,
+                    "confirmation": 1,
+                    "rearmement": 1
+                },
+                "configuration_optimisee": {
+                    "tp": 3,
+                    "fn": 4,
+                    "fp": 33,
+                    "retards": 2,
+                    "delais": [
+                        200.0,
+                        1.0,
+                        212.0,
+                        28.0,
+                        18.0
+                    ],
+                    "cout": 13300.0,
+                    "seuil": 0.06626851201057433,
+                    "confirmation": 2,
+                    "rearmement": 3
+                }
+            },
+            {
+                "scenario": "Cout FN multiplie par 2",
+                "delai_max": 30,
+                "facteur_fn": 2,
+                "configuration_fixe": {
+                    "tp": 6,
+                    "fn": 1,
+                    "fp": 142,
+                    "retards": 1,
+                    "delais": [
+                        90.0,
+                        10.0,
+                        3.0,
+                        10.0,
+                        23.0,
+                        16.0,
+                        1.0
+                    ],
+                    "cout": 24200,
+                    "seuil": 0.06167900666594505,
+                    "confirmation": 1,
+                    "rearmement": 1
+                },
+                "configuration_optimisee": {
+                    "tp": 6,
+                    "fn": 1,
+                    "fp": 142,
+                    "retards": 1,
+                    "delais": [
+                        90.0,
+                        10.0,
+                        3.0,
+                        10.0,
+                        23.0,
+                        16.0,
+                        1.0
+                    ],
+                    "cout": 24200,
+                    "seuil": 0.06167900666594505,
+                    "confirmation": 1,
+                    "rearmement": 1
+                }
+            },
+            {
+                "scenario": "Delai de 15 secondes",
+                "delai_max": 15,
+                "facteur_fn": 1,
+                "configuration_fixe": {
+                    "tp": 4,
+                    "fn": 3,
+                    "fp": 142,
+                    "retards": 3,
+                    "delais": [
+                        90.0,
+                        10.0,
+                        3.0,
+                        10.0,
+                        23.0,
+                        16.0,
+                        1.0
+                    ],
+                    "cout": 29200,
+                    "seuil": 0.06167900666594505,
+                    "confirmation": 1,
+                    "rearmement": 1
+                },
+                "configuration_optimisee": {
+                    "tp": 5,
+                    "fn": 2,
+                    "fp": 163,
+                    "retards": 2,
+                    "delais": [
+                        24.0,
+                        10.0,
+                        3.0,
+                        47.0,
+                        10.0,
+                        12.0,
+                        1.0
+                    ],
+                    "cout": 26300,
+                    "seuil": 0.051457118541002274,
+                    "confirmation": 1,
+                    "rearmement": 1
+                }
+            },
+            {
+                "scenario": "Delai de 60 secondes",
+                "delai_max": 60,
+                "facteur_fn": 1,
+                "configuration_fixe": {
+                    "tp": 6,
+                    "fn": 1,
+                    "fp": 142,
+                    "retards": 1,
+                    "delais": [
+                        90.0,
+                        10.0,
+                        3.0,
+                        10.0,
+                        23.0,
+                        16.0,
+                        1.0
+                    ],
+                    "cout": 19200,
+                    "seuil": 0.06167900666594505,
+                    "confirmation": 1,
+                    "rearmement": 1
+                },
+                "configuration_optimisee": {
+                    "tp": 7,
+                    "fn": 0,
+                    "fp": 163,
+                    "retards": 0,
+                    "delais": [
+                        24.0,
+                        10.0,
+                        3.0,
+                        47.0,
+                        10.0,
+                        12.0,
+                        1.0
+                    ],
+                    "cout": 16300,
+                    "seuil": 0.051457118541002274,
+                    "confirmation": 1,
+                    "rearmement": 1
+                }
+            }
+        ]
+    }
+]

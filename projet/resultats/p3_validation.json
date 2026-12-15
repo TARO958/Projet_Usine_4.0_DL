@@ -1,0 +1,367 @@
+[
+    {
+        "tp": 3,
+        "fn": 4,
+        "fp": 68,
+        "retards": 4,
+        "delais": [
+            3.0,
+            64.0,
+            12.0,
+            10.0,
+            383.0,
+            50.0,
+            325.0
+        ],
+        "cout": 26800,
+        "seuil": 8.679906616210937,
+        "confirmation": 1,
+        "rearmement": 1,
+        "modele": "PCA (classique)",
+        "protocole": "A"
+    },
+    {
+        "tp": 7,
+        "fn": 0,
+        "fp": 59,
+        "retards": 0,
+        "delais": [
+            7.0,
+            18.0,
+            20.0,
+            1.0,
+            6.0,
+            16.0,
+            22.0
+        ],
+        "cout": 5900,
+        "seuil": 0.6838025759260433,
+        "confirmation": 2,
+        "rearmement": 3,
+        "modele": "Isolation Forest (classique)",
+        "protocole": "A"
+    },
+    {
+        "tp": 2,
+        "fn": 5,
+        "fp": 1,
+        "retards": 5,
+        "delais": [
+            90.0,
+            68.0,
+            24.0,
+            56.0,
+            56.0,
+            62.0,
+            5.0
+        ],
+        "cout": 25100,
+        "seuil": 796.5027368164062,
+        "confirmation": 1,
+        "rearmement": 1,
+        "modele": "Autoencodeur",
+        "protocole": "A"
+    },
+    {
+        "tp": 6,
+        "fn": 1,
+        "fp": 154,
+        "retards": 1,
+        "delais": [
+            3.0,
+            14.0,
+            20.0,
+            14.0,
+            31.0,
+            3.0,
+            26.0
+        ],
+        "cout": 20400,
+        "seuil": 0.666546995566607,
+        "confirmation": 1,
+        "rearmement": 1,
+        "modele": "Isolation Forest (samples=128)",
+        "protocole": "A"
+    },
+    {
+        "tp": 5,
+        "fn": 2,
+        "fp": 35,
+        "retards": 2,
+        "delais": [
+            20.0,
+            22.0,
+            49.0,
+            5.0,
+            2.0,
+            12.0,
+            207.0
+        ],
+        "cout": 13500,
+        "seuil": 0.7043318526928487,
+        "confirmation": 3,
+        "rearmement": 5,
+        "modele": "Isolation Forest (samples=512)",
+        "protocole": "A"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 45,
+        "retards": 3,
+        "delais": [
+            16.0,
+            155.0,
+            255.0,
+            10.0,
+            19.0,
+            3.0,
+            115.0
+        ],
+        "cout": 19500,
+        "seuil": 0.7241665299564605,
+        "confirmation": 2,
+        "rearmement": 3,
+        "modele": "Isolation Forest (samples=1024)",
+        "protocole": "A"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 46,
+        "retards": 3,
+        "delais": [
+            61.0,
+            22.0,
+            221.0,
+            14.0,
+            132.0,
+            7.0,
+            26.0
+        ],
+        "cout": 19600,
+        "seuil": 0.14855172634124755,
+        "confirmation": 1,
+        "rearmement": 1,
+        "modele": "PCA (classique)",
+        "protocole": "B"
+    },
+    {
+        "tp": 6,
+        "fn": 1,
+        "fp": 99,
+        "retards": 1,
+        "delais": [
+            61.0,
+            22.0,
+            20.0,
+            1.0,
+            2.0,
+            3.0,
+            5.0
+        ],
+        "cout": 14900,
+        "seuil": 0.5280350381986888,
+        "confirmation": 1,
+        "rearmement": 1,
+        "modele": "Isolation Forest (classique)",
+        "protocole": "B"
+    },
+    {
+        "tp": 3,
+        "fn": 4,
+        "fp": 3,
+        "retards": 0,
+        "delais": [
+            30.0,
+            5.0,
+            7.0
+        ],
+        "cout": 20300,
+        "seuil": 0.1580804145336151,
+        "confirmation": 3,
+        "rearmement": 5,
+        "modele": "Autoencodeur",
+        "protocole": "B"
+    },
+    {
+        "tp": 5,
+        "fn": 2,
+        "fp": 28,
+        "retards": 0,
+        "delais": [
+            3.0,
+            10.0,
+            24.0,
+            24.0,
+            10.0
+        ],
+        "cout": 12800,
+        "seuil": 0.5212621349113198,
+        "confirmation": 2,
+        "rearmement": 3,
+        "modele": "Isolation Forest (samples=128)",
+        "protocole": "B"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 13,
+        "retards": 2,
+        "delais": [
+            86.0,
+            76.0,
+            28.0,
+            5.0,
+            3.0,
+            10.0
+        ],
+        "cout": 16300,
+        "seuil": 0.5190898588453191,
+        "confirmation": 3,
+        "rearmement": 5,
+        "modele": "Isolation Forest (samples=512)",
+        "protocole": "B"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 12,
+        "retards": 3,
+        "delais": [
+            169.0,
+            130.0,
+            28.0,
+            22.0,
+            6.0,
+            75.0,
+            10.0
+        ],
+        "cout": 16200,
+        "seuil": 0.534798870810349,
+        "confirmation": 2,
+        "rearmement": 3,
+        "modele": "Isolation Forest (samples=1024)",
+        "protocole": "B"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 41,
+        "retards": 3,
+        "delais": [
+            65.0,
+            22.0,
+            58.0,
+            5.0,
+            2.0,
+            100.0,
+            26.0
+        ],
+        "cout": 19100,
+        "seuil": 0.09485404789447785,
+        "confirmation": 3,
+        "rearmement": 5,
+        "modele": "PCA (classique)",
+        "protocole": "C"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 12,
+        "retards": 3,
+        "delais": [
+            95.0,
+            126.0,
+            28.0,
+            1.0,
+            6.0,
+            71.0,
+            22.0
+        ],
+        "cout": 16200,
+        "seuil": 0.5675991204535826,
+        "confirmation": 2,
+        "rearmement": 3,
+        "modele": "Isolation Forest (classique)",
+        "protocole": "C"
+    },
+    {
+        "tp": 6,
+        "fn": 1,
+        "fp": 142,
+        "retards": 1,
+        "delais": [
+            90.0,
+            10.0,
+            3.0,
+            10.0,
+            23.0,
+            16.0,
+            1.0
+        ],
+        "cout": 19200,
+        "seuil": 0.06167900666594505,
+        "confirmation": 1,
+        "rearmement": 1,
+        "modele": "Autoencodeur",
+        "protocole": "C"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 20,
+        "retards": 1,
+        "delais": [
+            78.0,
+            26.0,
+            20.0,
+            3.0,
+            18.0
+        ],
+        "cout": 17000,
+        "seuil": 0.5611175418211485,
+        "confirmation": 3,
+        "rearmement": 5,
+        "modele": "Isolation Forest (samples=128)",
+        "protocole": "C"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 27,
+        "retards": 0,
+        "delais": [
+            3.0,
+            22.0,
+            12.0,
+            1.0
+        ],
+        "cout": 17700,
+        "seuil": 0.5397141781200551,
+        "confirmation": 2,
+        "rearmement": 3,
+        "modele": "Isolation Forest (samples=512)",
+        "protocole": "C"
+    },
+    {
+        "tp": 4,
+        "fn": 3,
+        "fp": 26,
+        "retards": 2,
+        "delais": [
+            74.0,
+            18.0,
+            16.0,
+            5.0,
+            71.0,
+            5.0
+        ],
+        "cout": 17600,
+        "seuil": 0.5392923409813976,
+        "confirmation": 2,
+        "rearmement": 3,
+        "modele": "Isolation Forest (samples=1024)",
+        "protocole": "C"
+    }
+]
