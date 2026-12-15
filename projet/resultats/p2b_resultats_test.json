@@ -1,0 +1,31 @@
+{
+  "reference": {
+    "tp": 616,
+    "fp": 1786,
+    "fn": 811,
+    "precision": 0.25645295587010825,
+    "rappel": 0.4316748423265592,
+    "cout_localisation": 828860.0,
+    "mauvais_types": 91,
+    "cout": 833410.0,
+    "accuracy": 0.8483333333333334,
+    "f1_macro": 0.829608404638767,
+    "rappel_rare": 0.32,
+    "cout_par_image": 1389.0166666666667
+  },
+  "deep": {
+    "tp": 1366,
+    "fp": 3653,
+    "fn": 61,
+    "precision": 0.27216577007371984,
+    "rappel": 0.9572529782761037,
+    "cout_localisation": 97530.0,
+    "seuil": 0.05,
+    "mauvais_types": 4,
+    "cout": 97730.0,
+    "accuracy": 0.9933333333333333,
+    "f1_macro": 0.9933326665999934,
+    "rappel_rare": 0.98,
+    "cout_par_image": 162.88333333333333
+  }
+}
