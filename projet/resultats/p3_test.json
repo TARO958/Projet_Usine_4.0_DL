@@ -1,0 +1,44 @@
+[
+    {
+        "tp": 3,
+        "fn": 4,
+        "fp": 57,
+        "retards": 4,
+        "delais": [
+            22.0,
+            2.0,
+            85.0,
+            70.0,
+            29.0,
+            66.0,
+            93.0
+        ],
+        "cout": 25700,
+        "seuil": 0.6838025759260433,
+        "confirmation": 2,
+        "rearmement": 3,
+        "modele": "Isolation Forest (classique)",
+        "protocole": "A",
+        "average_precision": 0.36847346501876044
+    },
+    {
+        "tp": 3,
+        "fn": 4,
+        "fp": 117,
+        "retards": 2,
+        "delais": [
+            10.0,
+            61.0,
+            1.0,
+            121.0,
+            3.0
+        ],
+        "cout": 31700,
+        "seuil": 0.06167900666594505,
+        "confirmation": 1,
+        "rearmement": 1,
+        "modele": "Autoencodeur",
+        "protocole": "C",
+        "average_precision": 0.38948046243192436
+    }
+]

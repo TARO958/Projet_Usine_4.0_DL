@@ -57,3 +57,63 @@ Conséquences à en tirer :
 - [ ] Un seuil commun ou un seuil par type de défaut ?
 - [ ] Capacité d'alertes par poste (tôles) et par semaine (pompes) ?
 - [ ] Valeur de D (délai utile pour les pompes), après avoir regardé la durée des anomalies dans SKAB.
+
+## Compléments — Parties 2B et 3
+
+### Défauts rares (NEU-DET)
+
+Les hypothèses économiques de la partie 1 sont conservées :
+
+- Défaut manqué : 1 000 €.
+- Fausse boîte : 10 €.
+- Mauvais type de défaut : 50 €.
+- IoU minimale pour associer deux boîtes : 0,3.
+
+La classe inclusion est réduite à 15 images nominales
+dans l'entraînement. La validation et le test restent
+inchangés.
+
+Le seuil YOLO retenu sur la validation est de 0,05,
+pour un coût simulé de 19 360 €.
+
+Analyse de sensibilité :
+
+| Facteur du coût FN | Seuil optimal | Coût |
+|---|---:|---:|
+| 0,5 | 0,05 | 13 360 € |
+| 1 | 0,05 | 19 360 € |
+| 2 | 0,02 | 25 960 € |
+
+Limite : certaines images NEU-DET contiennent plusieurs
+types de défauts dans leurs annotations XML. La réduction
+à 15 images nominales ne garantit donc pas que seules
+15 images contiennent une boîte de type inclusion.
+
+### Maintenance des pompes (SKAB)
+
+Les coûts retenus sont :
+
+- Anomalie manquée ou détectée trop tard : 5 000 €.
+- Fausse alerte : 100 €.
+
+Le délai maximal de détection utile est fixé à D = 30 s
+pour nos expérimentations. Les anomalies de validation
+durent environ 420 secondes.
+
+Cette valeur constitue une hypothèse opérationnelle,
+à confirmer avec le groupe et les responsables industriels.
+
+Une analyse de sensibilité est effectuée pour :
+
+- D = 15, 30 et 60 secondes ;
+- un coût FN divisé ou multiplié par deux.
+
+Les alertes sont comptées par déclenchement et non
+par fenêtre temporelle. Les anomalies sont évaluées
+par épisode.
+
+Tous les paramètres de décision sont déterminés sur
+la validation avant l'évaluation finale du test.
+
+Les coûts présentés sont simulés et ne constituent
+pas des économies industrielles effectivement mesurées.
