@@ -533,9 +533,9 @@ des anomalies manquées reste nécessaire.
 | Configuration indépendante de la partie 2B | Wendpegre | [x] |
 | Génération automatique des six figures | Wendpegre | [x] |
 | Première exécution complète en moins de 15 min | Wendpegre | [x] |
-| Vérification du pipeline après les dernières corrections | Groupe | [ ] |
-| Vérification du mode réentraînement | Groupe | [ ] |
-| Vérification depuis un nouveau clone | Groupe | [ ] |
+| Vérification du pipeline après les dernières corrections | Samuel | [x] |
+| Vérification du mode réentraînement | Charles | [ ] |
+| Vérification depuis un nouveau clone | Samuel | [x] |
 
 ### Temps d'exécution mesurés
 

@@ -3,19 +3,19 @@
   "partie": "val",
   "k": 5,
   "classique_complet": {
-    "precision@5_macro": 0.505,
-    "precision@5_inclusion": 0.76
+    "precision@5_macro": 0.45,
+    "precision@5_inclusion": 0.72
   },
   "classique_15_rares": {
-    "precision@5_macro": 0.48166666666666663,
-    "precision@5_inclusion": 0.26000000000000006
+    "precision@5_macro": 0.4233333333333334,
+    "precision@5_inclusion": 0.25000000000000006
   },
   "clip_complet": {
-    "precision@5_macro": 0.9966666666666666,
-    "precision@5_inclusion": 0.99
+    "precision@5_macro": 0.9916666666666667,
+    "precision@5_inclusion": 0.97
   },
   "clip_15_rares": {
-    "precision@5_macro": 0.9666666666666667,
-    "precision@5_inclusion": 0.8
+    "precision@5_macro": 0.9466666666666668,
+    "precision@5_inclusion": 0.6900000000000001
   }
 }

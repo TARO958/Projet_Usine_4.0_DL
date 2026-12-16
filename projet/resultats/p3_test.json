@@ -39,6 +39,6 @@
         "rearmement": 1,
         "modele": "Autoencodeur",
         "protocole": "C",
-        "average_precision": 0.38948046243192436
+        "average_precision": 0.38947944851860017
     }
 ]
