@@ -12,9 +12,9 @@ Le sujet complet est dans [`projet/SUJET.md`](projet/SUJET.md). Le rapport final
 
 | Membre | Dossier des TD | Partie principale |
 |---|---|---|
-| Charles Delpech | [`charles_delpech/`](charles_delpech/) | Partie 1 : inspection des tôles |
+| Charles Delpech | [`charles_delpech`](charles_delpech/) | Partie 1 : inspection des tôles |
 | Samuel Zerrouk | `samuel_zerrouk/` (à ajouter) | Partie 2A : recherche de défauts similaires |
-| Kaboré Wendpêgré Hugues Anselme | [`wendpegre_kabore/`](wendpegre_kabore/) | Partie 2B : défauts rares ; partie 3 : pompes |
+| Kaboré Wendpêgré Hugues Anselme | [`wendpegre_kabore`](wendpegre_kabore/) | Partie 2B : défauts rares ; partie 3 : pompes |
 
 ## 2. Organisation du dépôt
 
@@ -40,7 +40,7 @@ Projet_Usine_4.0_DL/
 └── pyproject.toml, uv.lock   environnement Python géré par uv (ne pas modifier)
 ```
 
-Les dossiers `donnees/`, `cache/` et `sorties/` sont locaux et ne sont pas versionnés.
+Les dossiers `donnees`, `cache/` et `sorties/` sont locaux et ne sont pas versionnés.
 
 ## 3. Installation
 
@@ -56,11 +56,11 @@ Les dossiers `donnees/`, `cache/` et `sorties/` sont locaux et ne sont pas versi
    uv sync
    ```
 3. Télécharger **NEU-DET** sur Kaggle : https://www.kaggle.com/datasets/ousmanesangary/neu-det (version ...),
-   et le décompresser dans `donnees/NEU/`. On doit obtenir `donnees/NEU/NEU-DET/IMAGES/` (1 800 images) et
+   et le décompresser dans `donnees/NEU`. On doit obtenir `donnees/NEU/NEU-DET/IMAGES/` (1 800 images) et
    `donnees/NEU/NEU-DET/ANNOTATIONS/` (1 800 fichiers `.xml`). **Tous les résultats ont été obtenus avec cette
    version** : une autre version de NEU-DET donne un autre découpage et d'autres chiffres.
 
-SKAB est téléchargé automatiquement au premier lancement, dans `donnees/skab/`.
+SKAB est téléchargé automatiquement au premier lancement, dans `donnees/skab`.
 
 ## 4. Lancer le pipeline
 
@@ -70,7 +70,7 @@ Depuis la racine du dépôt :
 uv run python projet/lancer.py
 ```
 
-La commande enchaîne les trois parties, à partir des modèles sauvegardés dans `projet/poids/`, puis écrit les
+La commande enchaîne les trois parties, à partir des modèles sauvegardés dans `projet/poids`, puis écrit les
 résultats et les figures dans `projet/resultats/`.
 
 | Exécution | Machine | Durée mesurée |
@@ -98,7 +98,7 @@ uv run python projet/p3_evaluation.py    # modèles, protocoles et seuils de la 
   120 de validation, 600 de test (180 / 20 / 100 par type). Classifieur et détecteur sont testés sur les mêmes images.
 - **Tous les choix** (modèles, réglages, seuils) **se font sur la validation** ; le test n'est mesuré qu'une fois.
 - **Une référence sans deep learning**, réglée sur la validation, pour chaque partie.
-- **Des seuils issus des coûts** ([`HYPOTHESES.md`](projet/HYPOTHESES.md)) plutôt que du meilleur F1.
+- **Des seuils issus des coûts** ([`projet/HYPOTHESES.md`](projet/HYPOTHESES.md)) plutôt que du meilleur F1.
 
 | Inspection des tôles | Coût supposé | Pompes | Coût supposé |
 |---|---:|---|---:|
