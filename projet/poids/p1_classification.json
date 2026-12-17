@@ -1,21 +1,20 @@
 {
   "reference": {
-    "descripteur": "hog_couleur_td1",
+    "descripteur": "hog_lbp",
     "C": 10,
-    "accuracy_val": 0.9416666666666667
+    "accuracy_val": 0.9666666666666667
   },
   "deep": {
-    "methode": "fine_tuning",
-    "etages_degeles": 1,
-    "epoque": 6,
+    "methode": "extraction",
+    "C": 0.1,
     "accuracy_val": 1.0
   },
   "rappels_val_par_type": {
     "reference": {
       "crazing": 1.0,
-      "inclusion": 0.9,
-      "patches": 0.95,
-      "pitted_surface": 0.85,
+      "inclusion": 1.0,
+      "patches": 0.9,
+      "pitted_surface": 0.95,
       "rolled-in_scale": 1.0,
       "scratches": 0.95
     },
@@ -32,60 +31,60 @@
     {
       "descripteur": "hog_couleur_td1",
       "C": 0.1,
-      "accuracy_val": 0.8333333333333334
+      "accuracy_val": 0.8916666666666667
     },
     {
       "descripteur": "hog_couleur_td1",
       "C": 1,
-      "accuracy_val": 0.925
+      "accuracy_val": 0.9416666666666667
     },
     {
       "descripteur": "hog_couleur_td1",
       "C": 10,
-      "accuracy_val": 0.9416666666666667
+      "accuracy_val": 0.95
     },
     {
       "descripteur": "hog_couleur_td1",
       "C": 100,
-      "accuracy_val": 0.9416666666666667
+      "accuracy_val": 0.95
     },
     {
       "descripteur": "hog_lbp",
       "C": 0.1,
-      "accuracy_val": 0.8333333333333334
+      "accuracy_val": 0.875
     },
     {
       "descripteur": "hog_lbp",
       "C": 1,
-      "accuracy_val": 0.9333333333333333
+      "accuracy_val": 0.9583333333333334
     },
     {
       "descripteur": "hog_lbp",
       "C": 10,
-      "accuracy_val": 0.9416666666666667
+      "accuracy_val": 0.9666666666666667
     },
     {
       "descripteur": "hog_lbp",
       "C": 100,
-      "accuracy_val": 0.9416666666666667
+      "accuracy_val": 0.9666666666666667
     }
   ],
   "essais_extraction": [
     {
       "C": 0.1,
-      "accuracy_val": 0.9916666666666667
+      "accuracy_val": 1.0
     },
     {
       "C": 1,
-      "accuracy_val": 0.9916666666666667
+      "accuracy_val": 1.0
     },
     {
       "C": 10,
-      "accuracy_val": 0.9916666666666667
+      "accuracy_val": 1.0
     },
     {
       "C": 100,
-      "accuracy_val": 0.9916666666666667
+      "accuracy_val": 1.0
     }
   ],
   "essais_fine_tuning": [
@@ -237,23 +236,23 @@
   "courbe_nb_images_val": [
     {
       "images_par_type": 10,
-      "reference": 0.7916666666666666,
-      "efficientnet_extraction": 0.975
+      "reference": 0.8583333333333333,
+      "efficientnet_extraction": 0.9916666666666667
     },
     {
       "images_par_type": 30,
-      "reference": 0.8416666666666667,
-      "efficientnet_extraction": 0.975
+      "reference": 0.9333333333333333,
+      "efficientnet_extraction": 0.9916666666666667
     },
     {
       "images_par_type": 100,
-      "reference": 0.8916666666666667,
-      "efficientnet_extraction": 0.9833333333333333
+      "reference": 0.9583333333333334,
+      "efficientnet_extraction": 1.0
     },
     {
       "images_par_type": 180,
-      "reference": 0.9416666666666667,
-      "efficientnet_extraction": 0.9916666666666667
+      "reference": 0.9666666666666667,
+      "efficientnet_extraction": 1.0
     }
   ]
 }

@@ -107,8 +107,10 @@ def main(reentrainer=False):
         yolo, chemins
     )
 
+    # Seuil choisi sur la validation par p2b_systeme.py
+    seuil = c.lire_json(c.RESULTATS / "p2b_systeme_validation.json")["meilleur"]["seuil"]
     deep = evaluer_cout(
-        brutes, pred_clip, verites, y_reel, 0.05
+        brutes, pred_clip, verites, y_reel, seuil
     )
 
     # Evaluation du système classique
