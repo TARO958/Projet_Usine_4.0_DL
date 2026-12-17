@@ -14,7 +14,7 @@ Le dernier commit doit être poussé sur `main`.
 | Membre | Dossier TD | Branche | Partie principale |
 |---|---|---|---|
 | Charles Delpech | `charles_delpech/` | `charles` | Partie 1 : inspection des tôles |
-| Samuel Zerrouk | À compléter | À compléter | Partie 2A : recherche de défauts similaires |
+| Samuel Zerrouk | `samuel_zerrouk/` (à ajouter) | À compléter | Partie 2A : recherche de défauts similaires |
 | Wendpegre Kaboré | `wendpegre_kabore/` | `wendpegre` | Partie 2B et partie 3 |
 
 ---
@@ -75,7 +75,6 @@ Responsable : Charles Delpech.
 | Comparaison des métriques par type de défaut | Charles | [x] |
 | Optimisation économique des seuils | Charles | [x] |
 | Analyse des cas d'échec | Charles | [x] |
-| Etude optionnelle de robustesse | Charles | [x] |
 
 ### Fichiers principaux
 
@@ -92,12 +91,8 @@ Les résultats de cette partie sont disponibles dans :
 - `resultats/p1_courbe_nb_images.png`
 - `resultats/p1_pires_erreurs_test.png`
 
-Des différences ont été constatées entre les résultats
-initialement enregistrés et ceux obtenus lors de la
-relance du pipeline complet du 15/12.
-
-Les résultats définitifs de cette partie doivent donc
-être confirmés avec Charles.
+Résultats définitifs : exécution unifiée du 17/12, sur NEU-DET
+https://www.kaggle.com/datasets/ousmanesangary/neu-det (voir section 7).
 
 ---
 
@@ -134,21 +129,17 @@ Responsable : Samuel Zerrouk.
 | Intégrer la partie dans le pipeline | Groupe | [x] |
 | Intégrer les résultats dans le rapport | Samuel | [ ] |
 
-#### Résultats de la passation initiale
+#### Résultats définitifs (test, exécution unifiée du 17/12)
 
 | Méthode | Précision@5 macro | Précision@5 inclusion |
 |---|---:|---:|
-| Classique, jeu complet | 46,7 % | 75,0 % |
-| Classique, jeu réduit | 42,8 % | 20,4 % |
-| CLIP, jeu complet | 99,2 % | 98,4 % |
-| CLIP, jeu réduit | 96,2 % | 79,0 % |
+| Classique, jeu complet | 44,9 % | 76,2 % |
+| Classique, jeu réduit | 41,0 % | 18,4 % |
+| CLIP, jeu complet | 98,8 % | 98,2 % |
+| CLIP, jeu réduit | 96,0 % | 78,4 % |
 
 CLIP conserve de meilleures performances lorsque
 le nombre d'images de la classe rare diminue.
-
-Une légère différence a été observée lors de la relance
-du pipeline complet. Les valeurs définitives doivent
-être confirmées avec Samuel.
 
 #### Fichiers
 
@@ -206,46 +197,50 @@ classifieur CLIP.
 
 | Indicateur | Classique | Deep Learning |
 |---|---:|---:|
-| Défauts détectés | 130 | 262 |
-| Défauts manqués | 144 | 12 |
-| Fausses boîtes | 355 | 731 |
-| Rappel localisation | 47,45 % | 95,62 % |
-| Coût total | 148 500 € | 19 360 € |
+| Défauts détectés | 133 | 255 |
+| Défauts manqués | 130 | 8 |
+| Fausses boîtes | 343 | 651 |
+| Rappel localisation | 50,57 % | 96,96 % |
+| Coût total | 134 230 € | 14 510 € |
 
 Le seuil YOLO retenu sur la validation est de 0,05.
 
-La réduction du coût simulé est de 86,96 %.
+La réduction du coût simulé est de 89,19 %.
 
 #### Résultats finaux sur le test
 
 | Indicateur | Classique | Deep Learning |
 |---|---:|---:|
-| Accuracy | 84,83 % | 99,33 % |
-| F1 macro | 82,96 % | 99,33 % |
-| Rappel inclusion | 32 % | 98 % |
-| Rappel localisation | 43,17 % | 95,73 % |
-| Précision localisation | 25,65 % | 27,22 % |
-| Défauts détectés | 616 | 1366 |
-| Défauts manqués | 811 | 61 |
-| Fausses boîtes | 1786 | 3653 |
-| Mauvais types | 91 | 4 |
-| Coût total | 833 410 € | 97 730 € |
-| Coût par image | 1 389,02 € | 162,88 € |
+| Accuracy | 84,50 % | 99,83 % |
+| F1 macro | 82,75 % | 99,83 % |
+| Rappel inclusion | 33 % | 99 % |
+| Rappel localisation | 42,77 % | 96,18 % |
+| Précision localisation | 25,28 % | 29,70 % |
+| Défauts détectés | 615 | 1383 |
+| Défauts manqués | 823 | 55 |
+| Fausses boîtes | 1818 | 3274 |
+| Mauvais types | 93 | 1 |
+| Coût total | 845 830 € | 87 790 € |
+| Coût par image | 1 409,72 € | 146,32 € |
 
 Le système Deep Learning permet :
 
-- Une réduction de 88,27 % du coût simulé.
-- Une réduction de 92,48 % des défauts manqués.
+- Une réduction de 89,62 % du coût simulé.
+- Une réduction de 93,32 % des défauts manqués.
 - Une amélioration du rappel de la classe rare
-  de 32 % à 98 %.
+  de 33 % à 99 %.
+
+Par rapport au système complet de la partie 1 (27 défauts manqués,
+125,40 € par image), la réduction à 15 inclusions double les défauts
+manqués et augmente le coût par image de 17 %.
 
 #### Analyse de sensibilité
 
 | Facteur du coût FN | Seuil optimal | Coût validation |
 |---|---:|---:|
-| 0,5 | 0,05 | 13 360 € |
-| 1 | 0,05 | 19 360 € |
-| 2 | 0,02 | 25 960 € |
+| 0,5 | 0,05 | 10 510 € |
+| 1 | 0,05 | 14 510 € |
+| 2 | 0,02 | 20 960 € |
 
 #### Limites
 
@@ -264,6 +259,8 @@ de ce type.
 
 Cette distinction doit être prise en compte dans
 l'interprétation de la rareté des défauts.
+
+Sur le test, 42 images sur 600 (7 %) contiennent plusieurs types de défauts.
 
 #### Fichiers principaux
 
@@ -534,7 +531,10 @@ des anomalies manquées reste nécessaire.
 | Génération automatique des six figures | Wendpegre | [x] |
 | Première exécution complète en moins de 15 min | Wendpegre | [x] |
 | Vérification du pipeline après les dernières corrections | Samuel | [x] |
-| Vérification du mode réentraînement | Charles | [ ] |
+| Vérification du mode réentraînement | Charles | [x] |
+| Unification sur une seule version de NEU-DET et relance complète | Charles | [x] |
+| Téléchargement automatique de SKAB dans le pipeline | Charles | [x] |
+| Seuil de la partie 2B relu depuis la validation | Charles | [x] |
 | Vérification depuis un nouveau clone | Samuel | [x] |
 
 ### Temps d'exécution mesurés
@@ -549,12 +549,13 @@ sous Ubuntu, sans GPU CUDA.
 | Evaluation finale de la partie 3 | 2,19 s |
 | Première exécution du pipeline complet | 5 min 56 s |
 | Temps maximal demandé | 15 min |
+| Pipeline complet (MacBook Pro M4 Pro, CPU), 17/12 | 1 min 36 s |
 
 La première exécution complète précède l'isolation
 de la configuration de la partie 2B et l'intégration
 des graphiques.
 
-Une dernière exécution globale reste nécessaire.
+La dernière exécution globale a été réalisée le 17/12 : tous les résultats du dépôt en sont issus.
 
 ---
 
@@ -562,7 +563,7 @@ Une dernière exécution globale reste nécessaire.
 
 | Tâche | Qui | Fait |
 |---|---|---|
-| Compléter le README du projet | Groupe | [ ] |
+| Compléter le README du projet | Groupe | [x] |
 | Compléter les hypothèses économiques | Groupe | [ ] |
 | Finaliser le rapport de 10 pages maximum | Groupe | [ ] |
 | Présenter une recommandation pour chaque besoin | Groupe | [ ] |
@@ -591,7 +592,9 @@ Une dernière exécution globale reste nécessaire.
 | 15/12 | Isolation Forest retenu pour les pompes | Coût inférieur sur la validation |
 | 15/12 | Sauvegarde des modèles et scalers | Réduire le temps d'exécution |
 | 15/12 | Génération automatique des graphiques | Reproductibilité des figures |
-
+| 17/12 | Une seule version de NEU-DET : ousmanesangary/neu-det | Les versions différaient entre membres ; mêmes données pour toutes les comparaisons |
+| 17/12 | Partie 2B réentraînée sur cette version, puis relance complète unique | Tous les chiffres viennent d'une seule exécution |
+| 17/12 | Résultats figés : plus de commit dans `poids/` ni `resultats/` sans accord du groupe | Cohérence entre dépôt, README et rapport |
 ---
 
 ## 8. Questions restantes
