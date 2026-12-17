@@ -208,6 +208,6 @@ L'argumentation complète est dans le rapport.
 - **Charles Delpech** : Claude (Anthropic)  a aidé à la gestion du dépôt Git, à l'unification des données et à la rédaction de ce README.
 - **Kaboré Wendpêgré** : ChatGPT a été utilisé pour la compréhension des méthodes, la proposition et la correction
   du code, le débogage, l'analyse des résultats et la préparation de la documentation.
-- **Samuel Zerrouk** : ... (à compléter)
+- **Samuel Zerrouk** : ChatGPT a aidé à la mise en œuvre de la Partie 2A, à l’analyse des résultats, à la génération du graphique et à la rédaction de la documentation.
 
 Tous les résultats présentés proviennent d'exécutions réelles du pipeline.
