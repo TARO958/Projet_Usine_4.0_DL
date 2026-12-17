@@ -1,566 +1,215 @@
+# Projet Usine 4.0 — Applications du Deep Learning
 
-# Projet Usine 4.0
+**CY Tech — ING3 Intelligence Artificielle** — Année universitaire 2026-2027
 
-## Applications des modèles d'intelligence artificielle
+Étude, pour une aciérie, de deux besoins industriels : l'inspection automatique des tôles (jeu NEU-DET) et la
+maintenance prédictive des pompes (jeu SKAB). Pour chaque besoin, une méthode classique sert de référence et le
+deep learning doit montrer ce qu'il apporte, sur des critères statistiques et économiques.
 
-CY Tech — Cycle ingénieur — Année universitaire 2026-2027
+Le sujet complet est dans [`projet/SUJET.md`](projet/SUJET.md). Le rapport final sera dans `projet/rapport.pdf`.
 
-## 1. Présentation du projet
+## 1. Membres du groupe
 
-Le projet Usine 4.0 consiste à étudier différentes
-méthodes classiques et de Deep Learning pour répondre
-à des problématiques industrielles.
+| Membre | Dossier des TD | Partie principale |
+|---|---|---|
+| Charles Delpech | [`charles_delpech/`](charles_delpech/) | Partie 1 : inspection des tôles |
+| Samuel Zerrouk | `samuel_zerrouk/` (à ajouter) | Partie 2A : recherche de défauts similaires |
+| Kaboré Wendpêgré Hugues Anselme | [`wendpegre_kabore/`](wendpegre_kabore/) | Partie 2B : défauts rares ; partie 3 : pompes |
 
-Il s'articule autour de trois parties :
+## 2. Organisation du dépôt
 
-1. Inspection visuelle des tôles.
-2. Identification et localisation des défauts rares.
-3. Détection des anomalies de fonctionnement des pompes.
+```
+Projet_Usine_4.0_DL/
+├── README.md                 ce fichier
+├── charles_delpech/          TD de chaque membre (.py complétés + sorties .html dans __marimo__/)
+├── wendpegre_kabore/
+├── projet/
+│   ├── SUJET.md              sujet du projet
+│   ├── HYPOTHESES.md         hypothèses de coût, dont découlent tous les seuils
+│   ├── SUIVI.md              suivi du travail et décisions du groupe
+│   ├── lancer.py             la commande unique qui relance tout
+│   ├── commun.py             chemins, découpage commun de NEU-DET, coûts, fonctions reprises des TD
+│   ├── p1_*.py               partie 1 : classification, localisation, système complet
+│   ├── p2_defauts_rares.py   partie 2A : recherche de défauts similaires
+│   ├── p2b_*.py              partie 2B : classification et localisation avec 15 inclusions
+│   ├── p3_*.py               partie 3 : données, prétraitement, modèles, évaluation SKAB
+│   ├── graphiques.py         figures des parties 2B et 3
+│   ├── poids/                modèles retenus (le pipeline se relance sans réentraîner)
+│   └── resultats/            tableaux et figures produits par le pipeline
+├── outils/, modeles/         fournis par le cours (ne pas modifier)
+└── pyproject.toml, uv.lock   environnement Python géré par uv (ne pas modifier)
+```
 
-L'objectif est de comparer les méthodes sur leurs
-performances statistiques, mais également sur leur
-intérêt économique dans un contexte industriel.
+Les dossiers `donnees/`, `cache/` et `sorties/` sont locaux et ne sont pas versionnés.
 
-Le sujet et les consignes sont disponibles dans
-[`SUJET.md`](SUJET.md).
+## 3. Installation
 
-## 2. Membres du groupe
+1. Installer [uv](https://docs.astral.sh/uv/), une fois par ordinateur :
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh                                     # macOS / Linux
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"   # Windows
+   ```
+2. Cloner le dépôt (privé : un accès collaborateur est nécessaire) et créer l'environnement :
+   ```bash
+   git clone https://github.com/TARO958/Projet_Usine_4.0_DL.git
+   cd Projet_Usine_4.0_DL
+   uv sync
+   ```
+3. Télécharger **NEU-DET** sur Kaggle : https://www.kaggle.com/datasets/ousmanesangary/neu-det (version ...),
+   et le décompresser dans `donnees/NEU/`. On doit obtenir `donnees/NEU/NEU-DET/IMAGES/` (1 800 images) et
+   `donnees/NEU/NEU-DET/ANNOTATIONS/` (1 800 fichiers `.xml`). **Tous les résultats ont été obtenus avec cette
+   version** : une autre version de NEU-DET donne un autre découpage et d'autres chiffres.
 
-| Membre | Contribution |
-|---|---|
-| Charles Delpech | Inspection des tôles |
-| Samuel Zerrouk | Recherche de défauts similaires |
-| Wendpegre Kaboré | Inspection des défauts rares et maintenance des pompes |
+SKAB est téléchargé automatiquement au premier lancement, dans `donnees/skab/`.
 
-## 3. Architecture du projet
-
-    projet/
-    ├── README.md
-    ├── SUJET.md
-    ├── HYPOTHESES.md
-    ├── SUIVI.md
-    ├── commun.py
-    ├── lancer.py
-    ├── p1_classification.py
-    ├── p1_localisation.py
-    ├── p1_systeme.py
-    ├── p2_defauts_rares.py
-    ├── p2b_classification.py
-    ├── p2b_localisation.py
-    ├── p2b_systeme.py
-    ├── p2b_test.py
-    ├── p3_donnees.py
-    ├── p3_pretraitement.py
-    ├── p3_autoencodeur.py
-    ├── p3_evaluation.py
-    ├── p3_test.py
-    ├── graphiques.py
-    ├── poids/
-    └── resultats/
-
-Le fichier `lancer.py` constitue le point d'entrée
-principal du pipeline.
-
-Les modèles, scalers et configurations sont conservés
-dans le dossier `poids/`.
-
-Les résultats expérimentaux et les graphiques sont
-conservés dans le dossier `resultats/`.
-
-## 4. Technologies utilisées
-
-- Python
-- NumPy
-- Pandas
-- Scikit-learn
-- PyTorch
-- Torchvision
-- Ultralytics YOLO
-- OpenCLIP
-- Matplotlib
-- Joblib
-- Git et GitHub
-- uv
-
-Le projet réutilise également les fonctions et
-architectures étudiées dans les travaux dirigés du cours.
-
-## 5. Installation
-
-### 5.1. Cloner le dépôt
-
-    git clone https://github.com/TARO958/Projet_Usine_4.0_DL.git
-    cd Projet_Usine_4.0_DL
-
-Le dépôt étant privé, il est nécessaire de disposer
-des droits d'accès.
-
-### 5.2. Installer les dépendances
+## 4. Lancer le pipeline
 
 Depuis la racine du dépôt :
 
-    uv sync
+```bash
+uv run python projet/lancer.py
+```
 
-Les dépendances sont définies dans `pyproject.toml`
-et `uv.lock`.
+La commande enchaîne les trois parties, à partir des modèles sauvegardés dans `projet/poids/`, puis écrit les
+résultats et les figures dans `projet/resultats/`.
 
-### 5.3. Préparer les données
+| Exécution | Machine | Durée mesurée |
+|---|---|---:|
+| Pipeline complet, poids sauvegardés | MacBook Pro M4 Pro, CPU | 1 min 36 s |
+| Pipeline complet, poids sauvegardés | HP ENVY x360, Intel Core i7-1250U, Ubuntu, CPU | 6 min 24 s |
 
-Les données doivent être installées dans les
-répertoires suivants :
+Pour refaire aussi les entraînements longs (plus de 15 minutes : environ 20 min pour le YOLO de la partie 1 et
+17 min pour celui de la partie 2B sur CPU) :
 
-    donnees/
-    ├── NEU/
-    └── skab/
+```bash
+uv run python projet/lancer.py --reentrainer
+```
 
-NEU-DET doit contenir les images ainsi que les
-annotations XML nécessaires à la localisation.
+Les étapes de choix sur la validation de la partie 2B et de la partie 3 se relancent séparément :
 
-SKAB doit contenir les fichiers CSV des expériences.
+```bash
+uv run python projet/p2b_systeme.py      # seuil YOLO de la partie 2B
+uv run python projet/p3_evaluation.py    # modèles, protocoles et seuils de la partie 3
+```
 
-Consulter également le README à la racine du dépôt
-pour les instructions de préparation des données.
+## 5. Démarche commune
 
-### 5.4. Préparer les modèles
+- **Un seul découpage de NEU-DET** pour tout le projet (`tp.decoupage_neu()`) : 1 080 images d'entraînement,
+  120 de validation, 600 de test (180 / 20 / 100 par type). Classifieur et détecteur sont testés sur les mêmes images.
+- **Tous les choix** (modèles, réglages, seuils) **se font sur la validation** ; le test n'est mesuré qu'une fois.
+- **Une référence sans deep learning**, réglée sur la validation, pour chaque partie.
+- **Des seuils issus des coûts** ([`HYPOTHESES.md`](projet/HYPOTHESES.md)) plutôt que du meilleur F1.
 
-Les poids et configurations du projet doivent être
-disponibles dans :
+| Inspection des tôles | Coût supposé | Pompes | Coût supposé |
+|---|---:|---|---:|
+| Défaut manqué | 1 000 € | Anomalie manquée ou tardive | 5 000 € |
+| Boîte en trop (fausse alerte) | 10 € | Fausse alerte | 100 € |
+| Mauvais type de défaut | 50 € | Délai maximal de détection utile | 30 s |
 
-    projet/poids/
+Ces coûts sont des hypothèses du projet, pas des montants mesurés à l'usine. Des analyses de sensibilité
+(coût d'un oubli divisé ou multiplié par 2) vérifient que les seuils retenus en dépendent peu.
 
-Les modèles préentraînés utilisés par les fonctions
-des TD doivent également être disponibles.
+## 6. Résultats sur le test
 
-Pour les expérimentations de la partie 2B, les fichiers
-préentraînés utilisés comprennent notamment :
+### Partie 1 — Inspection des tôles (600 images)
 
-    modeles/
-    ├── clip_vitb32_laion400m.pt
-    └── yolov8n.pt
+Référence : localisation par écart au fond local + SVM sur descripteurs HOG et LBP.
+Deep learning : YOLOv8n pour la localisation + EfficientNet-B0 (extraction de caractéristiques et régression
+logistique) pour le type, retenu sur la validation face à YOLO seul. Seuil de confiance : 0,03.
 
-Les instructions de téléchargement des modèles du cours
-doivent être suivies si ces fichiers sont absents.
-
-## 6. Exécution du projet
-
-### 6.1. Pipeline complet
-
-Depuis la racine du dépôt :
-
-    uv run python projet/lancer.py
-
-Le mode normal réutilise les poids sauvegardés
-afin d'éviter les entraînements longs.
-
-Les traitements d'inférence, certains calculs classiques
-et les évaluations sont exécutés normalement.
-
-Le pipeline réalise successivement :
-
-1. Classification des défauts.
-2. Localisation des défauts.
-3. Evaluation du système d'inspection.
-4. Recherche de défauts similaires.
-5. Evaluation du système d'inspection des défauts rares.
-6. Evaluation de la maintenance des pompes.
-7. Génération automatique des graphiques.
-
-### 6.2. Mode réentraînement
-
-    uv run python projet/lancer.py --reentrainer
-
-Cette option demande de réentraîner les modèles
-pris en charge par le pipeline.
-
-Elle ne relance pas nécessairement toutes les
-expérimentations exploratoires et toutes les
-recherches d'hyperparamètres.
-
-Ce mode peut dépasser la limite de 15 minutes.
-Sa reproductibilité complète reste à vérifier.
-
-### 6.3. Exécuter uniquement la partie 2B
-
-Evaluation des modèles sauvegardés :
-
-    uv run python projet/p2b_test.py
-
-Comparaison économique sur la validation :
-
-    uv run python projet/p2b_systeme.py
-
-### 6.4. Exécuter uniquement la partie 3
-
-Evaluation des modèles sauvegardés :
-
-    uv run python projet/p3_test.py
-
-Comparaison des configurations sur la validation :
-
-    uv run python projet/p3_evaluation.py
-
-### 6.5. Générer les graphiques
-
-    uv run python projet/graphiques.py
-
-Les graphiques sont produits directement à partir
-des résultats JSON sauvegardés.
-
-Aucun nouvel entraînement n'est nécessaire pour
-générer les figures.
-
-## 7. Méthodologie expérimentale
-
-### 7.1. Inspection des tôles : NEU-DET
-
-Le jeu NEU-DET comporte six classes de défauts :
-
-- Crazing.
-- Inclusion.
-- Patches.
-- Pitted surface.
-- Rolled-in scale.
-- Scratches.
-
-Le découpage commun est le suivant :
-
-| Ensemble | Nombre d'images |
-|---|---:|
-| Entraînement | 1080 |
-| Validation | 120 |
-| Test | 600 |
-
-Les méthodes sont comparées sur les mêmes ensembles.
-
-Les hyperparamètres et seuils sont déterminés
-sur la validation.
-
-### 7.2. Défauts rares
-
-La classe inclusion est réduite de 180 à 15 images
-nominales dans l'entraînement.
-
-Le nombre total d'images d'entraînement passe
-de 1080 à 915.
-
-Les ensembles de validation et de test ne sont
-pas modifiés.
-
-Certaines images contiennent plusieurs types de
-défauts dans leurs annotations XML. La réduction
-nominale ne correspond donc pas nécessairement
-à une réduction à 15 images annotées inclusion.
-
-### 7.3. Maintenance des pompes : SKAB
-
-Le découpage des fichiers d'expériences est
-strictement chronologique.
-
-| Ensemble | Fichiers | Observations brutes |
+| Indicateur | Référence | Deep learning |
 |---|---:|---:|
-| Entraînement | 21 | 31 098 |
-| Validation | 7 | 7 967 |
-| Test | 7 | 7 741 |
+| Accuracy du type de défaut | 94,2 % | 99,7 % |
+| Rappel de localisation | 42,8 % | 98,1 % |
+| Défauts manqués | 823 | 27 |
+| Boîtes en trop | 1 818 | 4 815 |
+| Coût total | 842 930 € | 75 250 € |
+| Coût par image | 1 404,9 € | 125,4 € |
 
-Les fenêtres temporelles contiennent 32 observations
-avec un pas de déplacement de 4 observations.
+Détail type par type : [`projet/resultats/p1_resultats.md`](projet/resultats/p1_resultats.md).
 
-Huit capteurs sont utilisés.
+![Accuracy selon le nombre d'images](projet/resultats/p1_courbe_nb_images.png)
 
-La normalisation est ajustée uniquement sur
-les observations normales de l'entraînement.
+### Partie 2A — Recherche de défauts similaires (`inclusion` réduite à 15 images)
 
-Trois protocoles sont comparés :
+Pour chaque image requête, les 5 images d'entraînement les plus proches (similarité cosinus) ; métrique :
+précision@5.
 
-- A : données anomaly-free.
-- B : début des expériences d'entraînement.
-- C : ensemble des observations normales
-  disponibles dans l'entraînement.
+| Méthode | Entraînement | Test, macro | Test, `inclusion` |
+|---|---|---:|---:|
+| Classique (pixels + histogrammes) | complet | 44,9 % | 76,2 % |
+| Classique (pixels + histogrammes) | 15 inclusions | 41,0 % | 18,4 % |
+| CLIP | complet | 98,8 % | 98,2 % |
+| CLIP | 15 inclusions | 96,0 % | 78,4 % |
 
-## 8. Méthodes utilisées
+### Partie 2B — Inspection avec 15 inclusions seulement
 
-### Partie 1 : inspection des tôles
+Référence : localisation par écart au fond + SVM. Deep learning : YOLOv8n réentraîné avec 15 inclusions + CLIP et
+régression logistique pour le type. Seuil de confiance choisi sur la validation : 0,05.
 
-Méthodes classiques :
-
-- Descripteurs de texture et de couleur.
-- SVM.
-- Seuillage pour la localisation.
-
-Deep Learning :
-
-- EfficientNet.
-- Transfer learning.
-- YOLOv8.
-
-### Partie 2A : recherche de défauts similaires
-
-- Descripteurs classiques.
-- Similarité cosinus.
-- Embeddings CLIP.
-- Recherche des cinq images les plus similaires.
-- Evaluation avec la précision@5.
-
-### Partie 2B : inspection des défauts rares
-
-- SVM.
-- EfficientNet.
-- CLIP et régression logistique.
-- Pondération des classes.
-- YOLOv8n entraîné sur le jeu réduit.
-- Optimisation économique du seuil de confiance.
-
-### Partie 3 : maintenance des pompes
-
-- Analyse en composantes principales (PCA).
-- Isolation Forest.
-- Autoencodeur convolutif 1D.
-- Erreur de reconstruction.
-- Confirmation et réarmement des alertes.
-- Optimisation économique.
-- Analyse de sensibilité.
-
-## 9. Evaluation économique
-
-Les coûts utilisés sont des hypothèses définies
-pour le projet.
-
-### Inspection des tôles
-
-| Type d'erreur | Coût |
-|---|---:|
-| Défaut manqué | 1 000 € |
-| Fausse boîte | 10 € |
-| Mauvais type | 50 € |
-
-Le coût total est donné par :
-
-    Coût = 1000 × FN + 10 × FP + 50 × erreurs_type
-
-### Maintenance des pompes
-
-| Type d'erreur | Coût |
-|---|---:|
-| Anomalie manquée ou tardive | 5 000 € |
-| Fausse alerte | 100 € |
-
-Le coût total est donné par :
-
-    Coût = 5000 × FN + 100 × FP
-
-Le délai maximal de détection utile est fixé
-à 30 secondes pour les expérimentations.
-
-Les montants et le délai retenus ne sont pas
-des mesures issues d'une usine réelle.
-
-Les hypothèses détaillées sont disponibles dans
-[`HYPOTHESES.md`](HYPOTHESES.md).
-
-## 10. Résultats expérimentaux
-
-### 10.1. Partie 1
-
-Les résultats sont disponibles dans :
-
-- [Résultats JSON](resultats/p1_resultats.json)
-- [Synthèse des résultats](resultats/p1_resultats.md)
-
-Les résultats définitifs sont à confirmer après
-concertation avec le responsable de cette partie,
-suite aux différences observées pendant la relance
-du pipeline complet.
-
-### 10.2. Partie 2A
-
-Résultats de la passation initiale sur le test :
-
-| Méthode | Précision@5 macro | Précision@5 inclusion |
+| Indicateur | Référence | Deep learning |
 |---|---:|---:|
-| Classique, jeu complet | 46,7 % | 75,0 % |
-| Classique, jeu réduit | 42,8 % | 20,4 % |
-| CLIP, jeu complet | 99,2 % | 98,4 % |
-| CLIP, jeu réduit | 96,2 % | 79,0 % |
+| Accuracy du type | 84,50 % | 99,83 % |
+| Rappel sur `inclusion` (type) | 33 % | 99 % |
+| Rappel de localisation | 42,77 % | 96,18 % |
+| Défauts manqués | 823 | 55 |
+| Boîtes en trop | 1 818 | 3 274 |
+| Coût total | 845 830 € | 87 790 € |
+| Coût par image | 1 409,72 € | 146,32 € |
 
-CLIP conserve de meilleures performances lorsque
-le nombre d'exemples disponibles diminue.
+Par rapport au système complet de la partie 1, ne garder que 15 inclusions fait passer les défauts manqués de 27 à
+55 et le coût par image de 125,4 € à 146,3 € (+17 %). Le type, lui, reste bien reconnu grâce à CLIP.
 
+![Comparaison des coûts, partie 2B](projet/resultats/p2b_comparaison_couts.png)
 
-### 10.3. Partie 2B
+### Partie 3 — Maintenance des pompes (SKAB)
 
-Résultats finaux sur le test :
+35 expériences découpées dans le temps (21 entraînement, 7 validation, 7 test) ; fenêtres de 32 mesures, pas de 4,
+8 capteurs ; normalisation ajustée sur les données normales d'entraînement seulement. Trois protocoles
+d'entraînement comparés sur la validation (A : `anomaly-free` seul ; B : début des expériences ; C : toutes les
+observations normales).
 
-| Indicateur | Classique | Deep Learning |
+| Indicateur | Isolation Forest (protocole A) | Autoencodeur convolutif (protocole C) |
 |---|---:|---:|
-| Accuracy | 84,83 % | 99,33 % |
-| F1 macro | 82,96 % | 99,33 % |
-| Rappel inclusion | 32 % | 98 % |
-| Rappel localisation | 43,17 % | 95,73 % |
-| Défauts manqués | 811 | 61 |
-| Fausses boîtes | 1786 | 3653 |
-| Coût total | 833 410 € | 97 730 € |
-
-Le système YOLO + CLIP réduit le coût simulé
-de 88,27 % par rapport au système classique.
-
-Le seuil optimal de confiance YOLO est de 0,05.
-
-Ce seuil a été choisi sur la validation avant
-l'évaluation finale du test.
-
-#### Classification
-
-![Classification des défauts rares](resultats/p2b_classification_test.png)
-
-#### Optimisation du seuil
-
-![Optimisation économique](resultats/p2b_optimisation_seuil.png)
-
-#### Comparaison économique
-
-![Comparaison des coûts](resultats/p2b_comparaison_couts.png)
-
-### 10.4. Partie 3
-
-Résultats finaux sur le test :
-
-| Indicateur | Isolation Forest | Autoencodeur |
-|---|---:|---:|
-| Anomalies détectées à temps | 3 | 3 |
+| Anomalies détectées à temps | 3 / 7 | 3 / 7 |
 | Anomalies manquées ou tardives | 4 | 4 |
 | Fausses alertes | 57 | 117 |
-| Average Precision | 36,85 % | 38,95 % |
-| Coût validation | 5 900 € | 19 200 € |
-| Coût test | 25 700 € | 31 700 € |
+| Average Precision | 36,8 % | 38,9 % |
+| Coût en validation | 5 900 € | 19 200 € |
+| Coût en test | 25 700 € | 31 700 € |
 
-Isolation Forest présente un coût inférieur
-de 18,93 % à celui de l'autoencodeur sur le test.
+![Comparaison des coûts, partie 3](projet/resultats/p3_comparaison_couts.png)
 
-Les deux systèmes présentent cependant des limites
-importantes concernant la détection à temps.
+## 7. Principales limites
 
-#### Comparaison économique
+- Les coûts sont des hypothèses, et NEU-DET ne contient aucune tôle saine : les fausses alertes sur tôle saine ne
+  sont pas mesurables.
+- Les systèmes d'inspection produisent beaucoup de boîtes en trop (environ 8 par image dans la partie 1).
+- 42 images de test sur 600 contiennent plusieurs types de défauts ; le « type réel » retenu est celui de la
+  première boîte annotée, ce qui peut fausser au plus 2 100 € du coût de la partie 1. Pour la même raison, réduire
+  `inclusion` à 15 images ne garantit pas qu'il ne reste que 15 boîtes `inclusion` dans l'entraînement.
+- La validation est petite (20 images par type) : elle ne départage plus les classifieurs deep learning, tous
+  proches de 100 %.
+- Pompes : le coût passe de 5 900 € en validation à 25 700 € en test ; les deux systèmes ne détectent à temps
+  que 3 anomalies sur 7.
 
-![Coûts de maintenance](resultats/p3_comparaison_couts.png)
+## 8. Recommandations (résumé)
 
-#### Comparaison des alertes
+- **Inspection des tôles** : déployer sous conditions, en aide à l'opérateur, après validation sur des images de la
+  ligne (dont des tôles saines) et une réduction du nombre de boîtes en trop.
+- **Défauts rares** : YOLO + CLIP reste exploitable avec 15 exemples, pour un pilote supervisé.
+- **Pompes** : ne pas déployer en l'état ; Isolation Forest est le moins coûteux, mais la détection à temps est
+  insuffisante.
 
-![Comparaison des alertes](resultats/p3_comparaison_alertes.png)
+L'argumentation complète est dans le rapport.
 
-#### Diagnostic des capteurs
+## 9. Usage des outils d'IA
 
-![Diagnostic des capteurs](resultats/p3_diagnostic_capteurs.png)
+- **Charles Delpech** : Claude (Anthropic) a écrit le pipeline de la partie 1 (organisation en scripts, sélection
+  sur la validation, choix des seuils par le coût, comparaison des systèmes) à partir des fonctions de nos TD, et a
+  aidé à la gestion du dépôt Git, à l'unification des données et à la rédaction de ce README.
+- **Kaboré Wendpêgré** : ChatGPT a été utilisé pour la compréhension des méthodes, la proposition et la correction
+  du code, le débogage, l'analyse des résultats et la préparation de la documentation.
+- **Samuel Zerrouk** : ... (à compléter)
 
-Les accéléromètres présentent les ratios d'erreur
-de reconstruction anormale/normale les plus élevés
-sur la validation.
-
-Ce diagnostic ne constitue pas une preuve de
-causalité physique.
-
-## 11. Recommandations industrielles
-
-### Inspection des tôles
-
-Les systèmes Deep Learning étudiés sont intéressants
-pour améliorer le rappel de localisation et limiter
-les défauts non détectés.
-
-Une validation sur des tôles entièrement saines
-reste indispensable avant un déploiement industriel.
-
-### Défauts rares
-
-Le système YOLO + CLIP est recommandé pour une
-expérimentation pilote avec supervision humaine.
-
-Il conserve de bonnes performances de classification
-malgré le faible nombre d'images nominales rares.
-
-Il est toutefois nécessaire de réduire le nombre
-de fausses boîtes et de vérifier la capacité
-des opérateurs à traiter les alertes.
-
-### Maintenance des pompes
-
-Isolation Forest est économiquement préférable
-parmi les configurations retenues.
-
-Toutefois, avec seulement trois anomalies détectées
-à temps sur sept sur le test, le système ne présente
-pas une fiabilité suffisante pour un déploiement
-autonome.
-
-Une étude complémentaire sur des données industrielles
-représentatives est recommandée.
-
-## 12. Reproductibilité et temps d'exécution
-
-Les expérimentations ont été exécutées sur un
-ordinateur HP ENVY x360 équipé d'un processeur
-Intel Core i7-1250U, sous Ubuntu, sans GPU CUDA.
-
-| Traitement | Temps mesuré |
-|---|---:|
-| Evaluation finale partie 2B | 51,44 s |
-| Evaluation finale partie 3 | 2,19 s |
-| Première exécution complète | 5 min 56 s |
-| Limite demandée | 15 min |
-
-La première exécution complète a été réalisée avant
-les dernières corrections de configuration et
-l'intégration automatique des graphiques.
-
-Les résultats des parties 2B et 3 ont été reproduits
-individuellement en chargeant les modèles sauvegardés.
-
-La version finale du pipeline doit encore être
-vérifiée depuis un nouveau clone.
-
-## 13. Limites du projet
-
-- Les coûts économiques sont hypothétiques.
-- NEU-DET ne contient pas de tôles entièrement saines.
-- Certaines annotations NEU-DET sont multiclasses.
-- Le nombre de fausses boîtes reste important.
-- La classification globale d'une image ne garantit
-  pas l'identification correcte de chaque boîte.
-- SKAB contient un nombre limité d'expériences.
-- Les performances SKAB diminuent sur les
-  expériences de test.
-- Les modèles doivent être validés sur des données
-  industrielles réelles.
-- Le temps d'exécution dépend du matériel.
-- Le mode réentraînement complet reste à vérifier.
-
-## 14. Documentation
-
-- [Sujet du projet](SUJET.md)
-- [Hypothèses économiques](HYPOTHESES.md)
-- [Suivi du projet](SUIVI.md)
-- Rapport final : `rapport.pdf` — à ajouter.
-
-## 15. Utilisation des outils d'intelligence artificielle
-
-Pour les contributions de Wendpegre, ChatGPT a été
-utilisé comme outil d'assistance pour la compréhension
-des méthodes, la proposition et la correction de code,
-le débogage, l'interprétation des résultats et la
-préparation de la documentation.
-
-Les scripts ont été exécutés localement et les
-résultats numériques présentés proviennent des
-expérimentations effectivement réalisées.
-
-La déclaration collective devra être complétée par
-chaque membre et adaptée aux consignes de l'enseignant.
-
-## 16. Etat du projet
-
-Le développement des parties 2B et 3 est terminé.
-
-Les modèles sont sauvegardés, les résultats individuels
-sont reproductibles et les graphiques sont générés.
-
-La finalisation collective du rapport, la vérification
-du dépôt et la fusion des branches restent à réaliser.
+Tous les résultats présentés proviennent d'exécutions réelles du pipeline.
