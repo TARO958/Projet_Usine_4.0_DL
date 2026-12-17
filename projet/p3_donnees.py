@@ -41,6 +41,8 @@ def charger_fichier(chemin):
 
 def explorer_experiences():
     """Inventorier les expériences par ordre chronologique."""
+    from commun import tp
+    tp.charger_skab()
 
     experiences = []
 
