@@ -295,27 +295,31 @@ Les résultats sauvegardés sont disponibles dans
 
 ### Partie 2A : recherche de défauts similaires
 
-Les méthodes comparées sont :
+Cette partie compare une méthode classique et une méthode fondée
+sur CLIP pour retrouver les images les plus similaires à une image
+de validation ou de test.
 
-- Recherche avec des descripteurs classiques.
-- Recherche avec les embeddings CLIP.
-- Similarité cosinus.
-- Evaluation avec la précision@5.
+La classe `inclusion` est réduite de 180 à 15 images dans
+l'entraînement. La validation contient toujours 120 images et le
+test 600 images.
 
-Résultats de la passation initiale :
+Pour chaque image requête, les cinq images d'entraînement les plus
+proches sont recherchées avec la similarité cosinus. Les performances
+sont évaluées avec la précision@5.
 
-| Méthode | Précision@5 macro | Précision@5 inclusion |
-|---|---:|---:|
-| Classique, jeu complet | 46,7 % | 75,0 % |
-| Classique, jeu réduit | 42,8 % | 20,4 % |
-| CLIP, jeu complet | 99,2 % | 98,4 % |
-| CLIP, jeu réduit | 96,2 % | 79,0 % |
+| Méthode | Jeu | Validation macro | Validation inclusion | Test macro | Test inclusion |
+|---|---|---:|---:|---:|---:|
+| Classique | Complet | 45,0 % | 72,0 % | 46,7 % | 75,0 % |
+| Classique | Réduit | 42,33 % | 25,0 % | 42,8 % | 20,4 % |
+| CLIP | Complet | 99,17 % | 97,0 % | 99,2 % | 98,4 % |
+| CLIP | Réduit | 94,67 % | 69,0 % | 96,23 % | 79,0 % |
 
-CLIP conserve de meilleures performances lorsque
-le nombre d'exemples disponibles diminue.
+CLIP obtient de meilleures performances que la méthode classique,
+notamment lorsque la classe inclusion est réduite à seulement
+15 images d'entraînement.
 
-Les résultats définitifs sont à confirmer avec
-Samuel après les dernières relances du pipeline.
+Ces résultats correspondent à la dernière exécution validée
+du pipeline.
 
 ### Partie 2B : classification et localisation
 

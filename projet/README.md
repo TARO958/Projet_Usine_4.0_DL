@@ -385,8 +385,6 @@ Résultats de la passation initiale sur le test :
 CLIP conserve de meilleures performances lorsque
 le nombre d'exemples disponibles diminue.
 
-Les résultats actualisés doivent être confirmés
-avec le responsable de cette partie.
 
 ### 10.3. Partie 2B
 
